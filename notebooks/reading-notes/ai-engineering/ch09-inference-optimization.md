@@ -1,6 +1,6 @@
 # Ch. 9 — Inference Optimization
 
-**Priority:** Read fully — edge AI, directly relevant to on-device hardware constraints
+**Priority:** Read fully — edge AI, directly relevant to edge hardware constraints
 **Sections:** Inference hardware · Model optimization · Inference infrastructure · Deployment
 
 ---
@@ -41,6 +41,6 @@
 
 ---
 
-## applied clinical ML connection
+## Applied ML connection
 
 ## Questions / follow-up

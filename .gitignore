@@ -1,7 +1,7 @@
 # Textbooks (copyrighted PDFs etc. — never push)
 textbooks/
 
-# Personal context for Claude (contains internal a healthtech company references — never push)
+# Personal context for Claude (contains internal employer references — never push)
 prevtexts.md
 CLAUDE.md
 healthtech documents

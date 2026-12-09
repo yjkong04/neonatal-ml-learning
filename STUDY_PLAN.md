@@ -3,7 +3,7 @@
 **Author:** Yejin Kong
 **Started:** April 2026
 **Last revised:** May 2026 — updated for tech team role, added textbook reading strategy
-**Goal:** Build production-relevant ML and data science skills as a member of the a healthtech company tech team. Transferable to broader ML engineering roles long-term.
+**Goal:** Build production-relevant ML and data science skills as a member of a healthtech company's tech team. Transferable to broader ML engineering roles long-term.
 
 ---
 
@@ -58,16 +58,16 @@ Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, tech
 - Skip Ch. 12-14 (modeling chapters) — that's what PyTorch and fast.ai are for
 
 ### *AI Engineering* — Chip Huyen
-**How to read it:** Not linear. Hit the high-priority chapters first, then fill in context chapters, skim the rest. The book is written through an LLM/foundation model lens — you'll need to mentally translate concepts to the CNN + edge AI context of applied clinical ML.
+**How to read it:** Not linear. Hit the high-priority chapters first, then fill in context chapters, skim the rest. The book is written through an LLM/foundation model lens — you'll need to mentally translate concepts to the CNN + edge AI context of my applied ML work.
 
-**Notes format:** Markdown files in `notebooks/reading-notes/ai-engineering/` — concepts and applied clinical ML connections in plain text, code snippets in fenced blocks where relevant (Ch. 9 has hands-on content; most other chapters are conceptual). Think reading journal, not coding workbook.
+**Notes format:** Markdown files in `notebooks/reading-notes/ai-engineering/` — concepts and applied ML connections in plain text, code snippets in fenced blocks where relevant (Ch. 9 has hands-on content; most other chapters are conceptual). Think reading journal, not coding workbook.
 
 **Read fully (high priority):**
 - **Ch. 3** — Evaluation Methodology (how to know if a model is any good — most transferable skill in the book)
 - **Ch. 4** — Evaluate AI Systems (building an eval pipeline, model selection)
 - **Ch. 8** — Dataset Engineering (data curation, augmentation, synthesis — directly relevant to building CNN training sets)
-- **Ch. 9** — Inference Optimization (quantization, model compression, latency — edge AI, exactly what the monitor needs)
-- **Ch. 10** — AI Engineering Architecture (production systems, monitoring, pipelines — maps to applied clinical ML's orchestration layer)
+- **Ch. 9** — Inference Optimization (quantization, model compression, latency — edge AI, exactly what an edge neonatal device needs)
+- **Ch. 10** — AI Engineering Architecture (production systems, monitoring, pipelines — maps to the orchestration layer of my applied ML work)
 
 **Read for context:**
 - **Ch. 2** — Understanding Foundation Models (architecture, post-training, quantization basics — builds vocabulary)
@@ -79,14 +79,14 @@ Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, tech
 
 **Suggested reading order:** Ch. 3 → 4 → 8 → 9 → 10, then 2 and 7 for context.
 
-**Key question for each chapter:** How does this apply to applied clinical ML or the clinical monitoring?
+**Key question for each chapter:** How does this apply to my applied ML work?
 
 ### *TinyML* — Pete Warden & Daniel Situnayake
 **How to read it:** Front-load the concept chapters, skim the Arduino-specific examples.
-- **Read fully:** Ch. 1-2 (the edge AI opportunity — directly relevant to the monitor), the quantization and model optimization chapters, the deployment pipeline
+- **Read fully:** Ch. 1-2 (the edge AI opportunity — directly relevant to edge neonatal devices), the quantization and model optimization chapters, the deployment pipeline
 - **Skim:** "hello world" intro examples if you already have ML foundations
 - **Skip:** Chapters tied to specific microcontroller boards you don't use
-- **Key idea:** how do models get small enough to run on the on-device hardware? What tradeoffs does quantization make?
+- **Key idea:** how do models get small enough to run on edge hardware? What tradeoffs does quantization make?
 
 ### *Interpretable Machine Learning* — Christoph Molnar (free: christophm.github.io)
 **How to read it:** Skip to the methods you're actively using, don't read linearly.
@@ -107,7 +107,7 @@ Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, tech
 
 Not a phase — runs alongside whatever phase is active, the same way the AI Engineering reading does. The gap this closes is conceptual fluency, not derivation: can you explain probability-vs-likelihood, bias-variance, or what an eigenvector is to a teammate without notes.
 
-- **Probability & Bayesian inference** — the heavy lift, and it's the same ground as Stage 1.1 above: MLE, Bayes/base rates, distributions, bias-variance. Maps directly to applied clinical ML's calibrated probability outputs and to why `P(sepsis) = 0.73` needs to mean what it says.
+- **Probability & Bayesian inference** — the heavy lift, and it's the same ground as Stage 1.1 above: MLE, Bayes/base rates, distributions, bias-variance. Maps directly to calibrated probability outputs in my applied ML work and to why `P(sepsis) = 0.73` needs to mean what it says.
 - **Linear algebra** — conceptual only (3Blue1Brown level). Matrix multiplication as a transformation, eigenvectors/eigenvalues, and the one sentence that matters: PCA finds the directions of maximum variance via the eigenvectors of the covariance matrix. Relevant once Phase 5 fusion/SHAP work needs it.
 - **Calculus** — touch-up only (gradients, chain rule → backprop, convex vs. non-convex). Relevant once Phase 2 hits raw PyTorch training loops.
 
@@ -126,7 +126,7 @@ Full day-by-day sprint, video links, and practice problems: [resources/math_stud
 
 ## Phase 1 — Foundations (Weeks 1–3)
 
-**Goal:** Comfortable with Python, NumPy, pandas. Specifically time-series indexing — every the clinical model modality is timestamped.
+**Goal:** Comfortable with Python, NumPy, pandas. Specifically time-series indexing — every clinical signal modality is timestamped.
 
 ### Resources
 - *Python for Data Analysis* (McKinney) — Ch. 8, 10, 11 are the priority
@@ -336,7 +336,7 @@ See [resources/reading-list.md](resources/reading-list.md) for full list. Priori
 - Phase 4 — Audio ML — too far from the deployment/fusion story. Parked until after fall applications.
 - McKinney Ch. 8/10/11 cover-to-cover — pull just-in-time for the Phase 5-lite demo, don't pre-read.
 - Stage 1.1 probability sprint — cap at "can explain to a teammate without notes" (the bar already set for this track). Don't let it become a hiding-in-prep activity.
-- Stage 7 of the a healthtech company CLAUDE.md context (neuro-symbolic AI, offline RL, federated learning, causal graphs) — signals depth but isn't on the fall-applications critical path. Save for after offers.
+- Stage 7 of the healthtech company's CLAUDE.md context (neuro-symbolic AI, offline RL, federated learning, causal graphs) — signals depth but isn't on the fall-applications critical path. Save for after offers.
 
 ---
 

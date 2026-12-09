@@ -1,16 +1,16 @@
 # Neonatal ML Learning
 
-A public learning log as I build ML and data science skills on the tech team at a healthtech company — the team building the a clinical monitor, a clinical monitoring software.
+A public learning log as I build ML and data science skills on the tech team at a healthtech company — the team building a clinical monitoring software.
 
 This repo tracks three parallel learning tracks:
 
-1. **ML concepts** — the techniques that underpin applied clinical ML (CNNs, signal processing, fusion, calibration), learned on public datasets
-2. **AI engineering foundations** — reading and notes from *AI Engineering* (Chip Huyen), *TinyML* (Warden & Situnayake), and *Interpretable Machine Learning* (Molnar), connected to what a healthtech company is actually building
+1. **ML concepts** — the techniques that underpin my applied ML work (CNNs, signal processing, fusion, calibration), learned on public datasets
+2. **AI engineering foundations** — reading and notes from *AI Engineering* (Chip Huyen), *TinyML* (Warden & Situnayake), and *Interpretable Machine Learning* (Molnar), connected to my applied ML work
 3. **General data science** — Python, NumPy, pandas, and the broader toolkit
 
 A parallel **math foundations** track (probability, linear algebra, calculus — conceptual fluency, not derivation) runs alongside these, closing the theory gaps that the above tracks assume. Detail in [resources/math_study_plan.md](resources/math_study_plan.md).
 
-All work uses public datasets (PhysioNet, ISIC, Kaggle releases) or self-generated synthetic data. No proprietary a healthtech company data, code, or documents are committed here.
+All work uses public datasets (PhysioNet, ISIC, Kaggle releases) or self-generated synthetic data. No proprietary employer data, code, or documents are committed here.
 
 ---
 

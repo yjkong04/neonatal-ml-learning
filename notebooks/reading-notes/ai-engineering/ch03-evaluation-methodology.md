@@ -31,7 +31,7 @@
 - exact vs. subjective evaluation
     - ie. MCQ versus essay 
     - AI is a subjective evaluator dependent on model and prompt
-    - closed-ended (the clinical model) vs open-ended (LLMs)
+    - closed-ended (clinical ML systems) vs open-ended (LLMs)
 - functional correctness tests a system based on intended functionality
     - does the model do what it's supposed to
     - defining "supposed to" is the hard part
@@ -104,8 +104,8 @@
     - it can also detect human preference
         - can adapt to ever-expanding benchmarks AI models require
 
-## applied clinical ML connection
-- the clinical model is a traditional ML system since there's a specific purpose and task
+## Applied ML connection
+- A clinical ML system is a traditional ML system since there's a specific purpose and task
     - multiple specialist CNNs trained on one modality
     - rule-based scorers for clinical indices (such as APGAR, Sarnat, HeRO)
     - fusion engine that combines this into one clinical signal

@@ -117,7 +117,7 @@
 
 ---
 
-## applied clinical ML connection
+## Applied ML connection
 - we would do a blend of hosting the model ourself and using a model API (i think)
     - our infant proprietary model + existing APIs for LLMs and voice dictation
     - need to look at service-level agreements (SLA) when using another API

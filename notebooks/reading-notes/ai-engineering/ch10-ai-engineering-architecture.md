@@ -1,6 +1,6 @@
 # Ch. 10 — AI Engineering Architecture
 
-**Priority:** Read fully — maps to applied clinical ML's orchestration layer
+**Priority:** Read fully — maps to the orchestration layer of my applied ML work
 **Sections:** Planning AI applications · Building AI applications · Monitoring and iteration · Full AI engineering stack
 
 ---
@@ -35,6 +35,6 @@
 
 ---
 
-## applied clinical ML connection
+## Applied ML connection
 
 ## Questions / follow-up

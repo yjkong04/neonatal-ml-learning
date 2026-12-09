@@ -127,7 +127,7 @@ This is the actual work; the math rides along:
 
 The discipline: when the build surfaces a concept you're shaky on, **that's** when you go back to the StatQuest/3B1B segment for it — 20 minutes, targeted, then back to building. Don't pre-learn everything; let the work pull the theory.
 
-### Cadence (so this survives a healthtech company + the degree)
+### Cadence (so this survives work + the degree)
 
 Per your job-search plan's weekly rhythm:
 

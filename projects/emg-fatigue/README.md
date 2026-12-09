@@ -1,4 +1,4 @@
-# CNN-EMG-Fatigue — the clinical model Specialist Module
+# CNN-EMG-Fatigue — Specialist Module for a Multi-Modal Clinical ML System
 
 Detects respiratory muscle exhaustion from diaphragmatic surface EMG.
 

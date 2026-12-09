@@ -39,6 +39,6 @@
 
 ---
 
-## applied clinical ML connection
+## Applied ML connection
 
 ## Questions / follow-up
