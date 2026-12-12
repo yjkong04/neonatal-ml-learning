@@ -1,6 +1,6 @@
 ---
 name: next-session
-description: Surveys this repo's git branches, README, STUDY_PLAN, and math study plan to recommend ONE concrete, output-heavy task for a 1-2 hour work session. Use when starting a session on neonatal-ml-learning and you don't want to spend time deciding what to work on.
+description: Surveys this repo's git branches, README, notes/STUDY_PLAN, and math study plan to recommend ONE concrete, output-heavy task for a 1-2 hour work session. Use when starting a session on neonatal-ml-learning and you don't want to spend time deciding what to work on.
 ---
 
 # Next Session
@@ -16,10 +16,11 @@ If there's an uncommitted change, a half-finished notebook cell, or a branch tha
 
 ### Step 2 — If nothing is in flight, read the planning docs
 In this order:
-1. `README.md` — the Progress table (✅ / 🚧 / ⏸️ rows)
-2. `STUDY_PLAN.md` — the Status section, the active Phase's Checkpoints/Deliverables, and the Math Foundations section
-3. `resources/math_study_plan.md` — if math is the live track, find the next incomplete Day (1–7)
-4. Spot-check `notebooks/` and `projects/` for partially-built work that isn't yet reflected in README/STUDY_PLAN — docs can lag reality, trust the files over the table when they disagree
+1. `README.md` — the Kramer project summary
+2. `notes/learning-log.md` — what is done and what is not
+3. `notes/STUDY_PLAN.md` — the Status section, the active Phase's Checkpoints/Deliverables, and the Math Foundations section
+4. `resources/math_study_plan.md` — if math is the live track, find the next incomplete Day (1–7)
+5. Spot-check `notebooks/` and `projects/` for partially-built work that isn't yet reflected in the notes. Docs can lag reality. Trust the files over the table when they disagree.
 
 ### Step 3 — Cross-reference and pick ONE task
 Priority order:
@@ -38,4 +39,4 @@ Priority order:
 No alternatives list, no backlog dump, no restating what Step 1–3 found. One task, straight to the bullets.
 
 ### Step 5 — Read-only
-Don't edit README.md or STUDY_PLAN.md progress markers, and don't add "today" notes anywhere. `git log` and the next commit/PR are the source of truth for what got done — this skill only reads state, it doesn't record it.
+Don't edit README.md or notes/STUDY_PLAN.md progress markers, and don't add "today" notes anywhere. `git log` and the next commit are the source of truth for what got done. This skill only reads state. It does not record it.

@@ -105,12 +105,8 @@
         - can adapt to ever-expanding benchmarks AI models require
 
 ## Applied ML connection
-- A clinical ML system is a traditional ML system since there's a specific purpose and task
-    - multiple specialist CNNs trained on one modality
-    - rule-based scorers for clinical indices (such as APGAR, Sarnat, HeRO)
-    - fusion engine that combines this into one clinical signal
-    - narrative layer for the alarm
-- use clinical AI for safety-critical outputs while being supervised by humans
-    - AI judges for throughput evaluation (does the model format outputs correctly? does it catch obvious catches?)
+- A clinical model is still a supervised model: one task, one evaluation set, one error that matters.
+- Published scores such as APGAR and HeRO are useful rule-based baselines next to a learned model.
+- When a probability is used as a warning, calibration and a human reviewer matter more than a leaderboard number.
 
 ## Questions / follow-up

@@ -1,15 +1,15 @@
 # Stage 1 — ML Foundations
 
-**Goal:** Understand the core ML concepts that underpin every module of my applied ML work — probability, classification, evaluation metrics, feature engineering, and generalization. These are the building blocks before touching any model architecture.
+**Goal:** Understand the core ML concepts behind applied work on clinical signals: probability, classification, evaluation metrics, feature engineering, and generalization. These are the building blocks before touching any model architecture.
 
 ## Goal
 
-Fluent enough in classification theory and probability to reason about what a clinical ML model is actually doing when it outputs `P(sepsis) = 0.73` — and to evaluate whether that number means anything.
+Fluent enough in classification theory and probability to reason about what a clinical ML model is actually doing when it outputs `P(sepsis) = 0.73`, and to evaluate whether that number means anything.
 
 ## Key references
 - `scipy.stats` and `numpy` for probability exercises
 - scikit-learn docs: `metrics` module (classification_report, roc_auc_score, calibration_curve)
-- STUDY_PLAN.md Stage 1 (lines 267–291) — applied ML connection for each subtopic
+- notes/STUDY_PLAN.md, for how these topics sit in the broader study plan
 - scikit-learn docs: metrics module (classification_report, roc_auc_score, calibration_curve)
 - Guo et al. 2017 — calibration of modern neural networks
 - Clinical literature on neonatal early warning scoring systems (HeRO, nSOFA)

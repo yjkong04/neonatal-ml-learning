@@ -1,14 +1,13 @@
-# CNN-EMG-Fatigue — Specialist Module for a Multi-Modal Clinical ML System
+# EMG fatigue detector
 
-Detects respiratory muscle exhaustion from diaphragmatic surface EMG.
+Detects respiratory muscle exhaustion from synthetic diaphragmatic surface EMG. The signals are simulated. Nothing here was recorded from a patient or from a device.
 
-
-**Status:** In progress. Training on synthetic data; real-sensor integration pending.
+**Status:** Synthetic pipeline, 1D CNN, and concept bottleneck are done.
 
 ---
 
 ## Signal
-- No a hand-tuned threshold — CNN-only path
+- CNN on burst spectrograms, plus a small set of spectral features
 
 ## Approach
 
@@ -18,7 +17,7 @@ Fatigue manifests breath-by-breath in the EMG spectrum: as the diaphragm tires, 
 2. Compute per-burst spectral features (MDF, MPF, high/low power ratio)
 3. Stack burst spectrograms into a 2D trajectory image fed to the CNN
 4. Deterministic branch: RMS trend, MDF slope, spectral compression ratio, sample entropy
-5. Fuse both branches → 5 concept bottleneck outputs for a downstream scorer
+5. Fuse both branches into 5 concept outputs (fatigue probability, effort, median-frequency slope, spectral compression, entropy)
 
 ## Concept bottleneck outputs
 
@@ -35,10 +34,10 @@ Fatigue manifests breath-by-breath in the EMG spectrum: as the diaphragm tires, 
 ### Neonatal diaphragmatic EMG — foundational
 
 - [Muller et al. (1979) — The consequences of diaphragmatic muscle fatigue in the newborn infant](https://pubmed.ncbi.nlm.nih.gov/385813/) — landmark paper establishing that a >20% fall in the high/low frequency power ratio indicates diaphragmatic fatigue in neonates, and that fatigue preceded apnea when intercostal compensation failed. Primary justification for `spectral_compression` as a concept bottleneck output.
-- [Muller et al. (1981) — Synergistic behavior of inspiratory muscles after diaphragmatic fatigue in the newborn](https://pubmed.ncbi.nlm.nih.gov/7327953/) — shows intercostal recruitment as a compensatory response to diaphragmatic fatigue; relevant to how CNN-EMG-Fatigue output interacts with a posture model in the a downstream scorer.
+- [Muller et al. (1981), Synergistic behavior of inspiratory muscles after diaphragmatic fatigue in the newborn](https://pubmed.ncbi.nlm.nih.gov/7327953/): intercostal recruitment as a compensatory response to diaphragmatic fatigue.
 - [Gaultier et al. (1977) — Respiratory muscle EMG in newborns: a non-intrusive method](https://pubmed.ncbi.nlm.nih.gov/617314/) — earliest validation that surface (non-intrusive) diaphragmatic EMG is clinically usable in neonates. Supports the use of surface electrode placement for diaphragmatic EMG in clinical neonatal settings.
 - [Pons-Odena et al. (2017) — Low-power system for diaphragmatic EMG acquisition in neonates](https://pubmed.ncbi.nlm.nih.gov/28260954/) — hardware-level validation for surface electrode placement and signal quality in a NICU setting.
-- [Ratnovsky et al. (2021) — Respiratory muscle function in the newborn: a narrative review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8053897/) — covers all assessment methods (EMG, maximal pressures, thoraco-abdominal asynchrony, tension-time index); context for what the a downstream scorer synthesises.
+- [Ratnovsky et al. (2021), Respiratory muscle function in the newborn: a narrative review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8053897/): EMG, maximal pressures, thoraco-abdominal asynchrony, and the tension-time index. Context for the measures this project approximates.
 
 ### Median frequency & spectral methods
 

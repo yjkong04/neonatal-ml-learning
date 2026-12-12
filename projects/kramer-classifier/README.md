@@ -1,4 +1,4 @@
-# Kramer Classifier — Neonatal Jaundice Severity classification
+# Kramer classifier: HAM10000 skin lesions
 
 A neonatal jaundice severity classifier based on the Kramer dermal staging system.
 
@@ -8,7 +8,7 @@ A neonatal jaundice severity classifier based on the Kramer dermal staging syste
 
 ## Honest framing (read this first)
 
-This is a learning project, not a deployable model. Public neonatal jaundice imagery is sparse, so I'm training on the HAM10000 skin lesion dataset as a stand-in. The model architecture (pretrained ResNet50 with a fine-tuned classifier head), the training loop, and the evaluation pipeline are the same techniques the production neonatal jaundice classifier uses. The main difference is the training data — adult dermoscopy images instead of neonatal jaundice photos.
+This is a learning project, not a deployable model. Public neonatal jaundice imagery is sparse, so training uses the HAM10000 skin lesion dataset as a stand-in. The architecture is a pretrained ResNet50 with a fine-tuned classifier head. The training data is adult dermoscopy, not neonatal jaundice photos.
 
 **What this project demonstrates:** end-to-end image classification, transfer learning, handling severe class imbalance, evaluation beyond raw accuracy.
 
@@ -28,7 +28,7 @@ Higher zones correspond to higher serum bilirubin levels and greater clinical ur
 
 ## Dataset — HAM10000
 
-Harvard Dataverse, ~10k dermoscopy images across 7 lesion classes. After a stratified 70/15/15 split: 5229 train / 1120 val / 1121 test. Severely imbalanced — `nv` (melanocytic nevi) is ~72% of training data, `df` (dermatofibroma) is <2%. That imbalance is useful here: it mirrors the dynamic the production model will face, where most neonatal images will be healthy/low-zone and high-severity zones are rare.
+Harvard Dataverse, about 10k dermoscopy images across 7 lesion classes. After a stratified 70/15/15 split: 5229 train / 1120 val / 1121 test. Severely imbalanced: `nv` (melanocytic nevi) is about 72% of training data, `df` (dermatofibroma) is under 2%. That imbalance is the point of the exercise. A model can look accurate by predicting the common class.
 
 Data setup instructions in [NOTES.md](NOTES.md). `data/` is gitignored — images are never committed.
 
@@ -83,7 +83,7 @@ ECE (10 bins) **= 0.0833**. Mean confidence 0.6418, mean accuracy 0.7244 — the
 
 ![Reliability diagram](results/calibration_reliability.png)
 
-The production validation gate for this kind of model is a high calibration error, so this prototype is roughly 2× over that bar. Temperature scaling on a held-out calibration split would be the standard fix.
+0.083 is large enough that a threshold on the raw softmax would be misleading. Temperature scaling on a held-out calibration split is the usual fix, and it does not change accuracy.
 
 ### Lighting robustness — Run 2 vs Run 3
 
@@ -103,7 +103,7 @@ Run 3 trains with aggressive lighting augmentation on top of Run 2's class weigh
 
 Benchmarked by brightness tertile (same proxy as the fairness audit below). A smaller gap across dark/medium/light bins = better robustness to real-world lighting variation. See [notebooks/04-lighting-robustness.ipynb](notebooks/04-lighting-robustness.ipynb) and `results/lighting_robustness_comparison.png` for the full comparison.
 
-**Production roadmap** beyond this prototype: (1) CLAHE illumination normalization at inference — no retraining needed; (2) test-time augmentation over lighting variants; (3) real validation with neonatal images under controlled lighting variation.
+Possible follow-ups, none of them done: (1) CLAHE illumination normalization at inference, no retraining needed; (2) test-time augmentation over lighting variants; (3) a real check would need neonatal photos under controlled lighting, which this dataset does not have.
 
 ---
 
@@ -123,7 +123,7 @@ Benchmarked by brightness tertile (same proxy as the fairness audit below). A sm
 
 - HAM10000 is **adult dermoscopy imagery**, not **neonatal jaundice**. Visual cues overlap (skin tone, pigmentation, color gradients), but the clinical task is different. A model trained here cannot be used clinically.
 - HAM10000 ships no Fitzpatrick skin tone labels, so the fairness notebook uses a brightness proxy that mostly tracks lesion color rather than patient skin tone. The pipeline is the right pipeline; the proxy is weak.
-- ECE is roughly 2× the production gate. The prototype demonstrates *measuring* calibration; recalibration (temperature scaling) is a natural next step.
+- ECE of 0.083 means the probabilities are not ready to threshold. The notebook measures calibration; temperature scaling is the recalibration step.
 - Per-class support on `df` (11) and `vasc` (14) is too small to read those numbers with much confidence.
 - The lighting robustness benchmark (Run 3) uses the same brightness-proxy tertiles as the fairness audit. In HAM10000 this mostly tracks lesion color rather than ambient light. The technique is right; measuring it on neonatal data captured under varied lighting is the real validation.
 
@@ -137,7 +137,7 @@ kramer-classifier/
 ├── data/                           (gitignored)
 │   ├── train/  val/  test/
 ├── notebooks/
-│   ├── 00-demo.ipynb               10-minute boss demo walkthrough (start here)
+│   ├── 00-demo.ipynb               short walkthrough (start here)
 │   ├── 01-eda.ipynb                done
 │   ├── 02-baseline-resnet.ipynb    done (Run 1 + Run 2)
 │   ├── 03-skin-tone-fairness.ipynb done (test eval + calibration + fairness)
@@ -183,5 +183,5 @@ Run notebooks in order: 01 → 02 → 03.
 
 - Reproducible from a clean clone: all code and scripts are in this repo; data setup is in NOTES.md
 - Test-set accuracy: 72.4% on the class-weighted model (Run 2), with full per-class breakdown in Results above
-- Limitations explicitly stated: dataset mismatch (adult dermoscopy vs. neonatal jaundice), proxy fairness metric, ECE 2× the production gate
+- Limitations explicitly stated: dataset mismatch (adult dermoscopy vs. neonatal jaundice), proxy fairness metric, ECE of 0.083
 - Fairness audit present with honest framing about what HAM10000 can and cannot tell us about skin-tone bias in neonates

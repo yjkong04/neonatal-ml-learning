@@ -1,9 +1,9 @@
-# Data Science Study Plan — Neonatal ML
+# Data Science Study Plan
 
 **Author:** Yejin Kong
 **Started:** April 2026
-**Last revised:** May 2026 — updated for tech team role, added textbook reading strategy
-**Goal:** Build production-relevant ML and data science skills as a member of a healthtech company's tech team. Transferable to broader ML engineering roles long-term.
+**Last revised:** December 2026. Employer-specific notes removed.
+**Goal:** Build ML and data science skills for applied work on clinical signals at a healthtech company. The same skills transfer to broader ML engineering roles.
 
 ---
 
@@ -20,29 +20,29 @@
 
 ---
 
-## Job-search pivot 
+## What to work on next
 
-Fall applications (job-search plan, apps in fall) mean this roadmap needs to bend toward demoable deliverables, not curriculum completion. Biggest gap in the repo right now: nothing is deployed. Kramer is a notebook with results — "I built a CNN" is table stakes for an applied-ML role; "I shipped a working URL" is the differentiator. Reprioritized in order of ROI:
+The Kramer classifier is the finished project. Later study, if it happens, is optional and has no deadline:
 
-1. **Deploy Kramer end-to-end** (Phase 2b below) — FastAPI + Docker + Hugging Face Spaces/Fly.io + thin Streamlit UI + a 2-min Loom on the calibration/fairness work. 
-2. **Quantize Kramer to INT8 + benchmark** (Phase 2c) — ONNX export, latency/size/accuracy numbers vs FP32. Maps directly to AI Engineering Ch. 9 and to the on-device hardware INT8 constraint. ~2-3 days.
-3. **Vertical-slice multi-modal demo** (Phase 5-lite) — Kramer + EMG fatigue + synthetic tabular scorer, late fusion, calibration, SHAP. Ships in weeks, not at Week 16. Almost no early-career applicant has a multi-modal clinical fusion demo — this is the real differentiator.
-4. **AI Engineering Ch. 9 + 10, applied** — every concept lands in the deployed Kramer system; Ch. 10 is the spine for the deployment write-up.
+1. **Serve Kramer.** `deploy/` already has a FastAPI app, a Dockerfile, and a Fly config. There is no public URL.
+2. **Quantize and measure.** ONNX export, integer quantization, and a latency/size/accuracy comparison against FP32. This is the applied version of AI Engineering Ch. 9.
+3. **A small fusion notebook.** Kramer, the EMG fatigue model, and a synthetic tabular score, combined with late fusion, calibration, and SHAP. Public or synthetic inputs only.
+4. **AI Engineering Ch. 9 and 10.** Read them against the Kramer training and deploy code.
 
-This pushes some existing plan items to parked status (not deleted — see "What to deprioritize" below for the full list and reasoning).
+Items that are parked are listed under "What to deprioritize" below. They are not deleted.
 
 ---
 
 ## Why this plan looks the way it does
 
-Practice this topic on public or synthetic data.
+Clinical ML on public data is a good way to practice the same skills as applied work on clinical signals: images, waveforms, and how to combine them. This plan is not a description of any product.
 
-This plan targets four skill domains in order of leverage:
+Four skill areas, in order:
 
-1. **Foundations** — Python, pandas, NumPy, time-series indexing
-Practice this topic on public or synthetic data.
-3. **1D signal CNNs** — anchors cardiac and respiratory waveform models
-4. **Fusion & calibration** — where multi-modal clinical alerts actually live
+1. **Foundations:** Python, pandas, NumPy, time-series indexing
+2. **Image CNNs:** photos and transfer learning, practiced on HAM10000
+3. **1D signal CNNs:** cardiac and respiratory waveforms on public datasets
+4. **Fusion and calibration:** combining model outputs and checking that a probability means what it says
 
 Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, technique-adjacent to image CNNs).
 
@@ -66,8 +66,8 @@ Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, tech
 - **Ch. 3** — Evaluation Methodology (how to know if a model is any good — most transferable skill in the book)
 - **Ch. 4** — Evaluate AI Systems (building an eval pipeline, model selection)
 - **Ch. 8** — Dataset Engineering (data curation, augmentation, synthesis — directly relevant to building CNN training sets)
-- **Ch. 9** — Inference Optimization (quantization, model compression, latency — edge AI, exactly what an edge neonatal device needs)
-- **Ch. 10** — AI Engineering Architecture (production systems, monitoring, pipelines — maps to the orchestration layer of my applied ML work)
+- **Ch. 9:** Inference Optimization (quantization, model compression, latency). Useful for any model that has to run on a small machine.
+- **Ch. 10:** AI Engineering Architecture (production systems, monitoring, pipelines). Useful background for the FastAPI scaffold in `deploy/`.
 
 **Read for context:**
 - **Ch. 2** — Understanding Foundation Models (architecture, post-training, quantization basics — builds vocabulary)
@@ -83,10 +83,10 @@ Audio ML is folded in as a shorter side-phase (mel-spectrograms → 2D CNN, tech
 
 ### *TinyML* — Pete Warden & Daniel Situnayake
 **How to read it:** Front-load the concept chapters, skim the Arduino-specific examples.
-- **Read fully:** Ch. 1-2 (the edge AI opportunity — directly relevant to edge neonatal devices), the quantization and model optimization chapters, the deployment pipeline
+- **Read fully:** Ch. 1-2 (why small models matter), the quantization and model optimization chapters, the deployment pipeline
 - **Skim:** "hello world" intro examples if you already have ML foundations
 - **Skip:** Chapters tied to specific microcontroller boards you don't use
-- **Key idea:** how do models get small enough to run on edge hardware? What tradeoffs does quantization make?
+- **Key idea:** how do models get small enough to run on a limited machine? What tradeoffs does quantization make?
 
 ### *Interpretable Machine Learning* — Christoph Molnar (free: christophm.github.io)
 **How to read it:** Skip to the methods you're actively using, don't read linearly.
@@ -152,7 +152,7 @@ Full day-by-day sprint, video links, and practice problems: [resources/math_stud
 **Goal:** Train and fine-tune image classification models. Understand the full training loop in raw PyTorch (not just the fast.ai wrapper).
 
 ### Why this phase anchors many production models
-Most image-based specialist CNNs — clinical photos — are all 2D image classification. Transfer learning from a pretrained backbone (ResNet, EfficientNet) is the same technique across all of them.
+A lot of clinical photo tasks are the same kind of problem: 2D classification with a pretrained backbone (ResNet, EfficientNet) and a new head. Kramer is the worked example.
 
 ### Resources
 - fast.ai *Practical Deep Learning for Coders* — Lessons 1–4
@@ -176,27 +176,24 @@ Most image-based specialist CNNs — clinical photos — are all 2D image classi
 
 ---
 
-## Phase 2b — Ship Kramer (NEW, top priority — this week)
+## Phase 2b — Serve Kramer
 
-**Goal:** Convert the already-done Kramer notebook into a clickable, deployed artifact. See job-search pivot above.
+**Goal:** The notebook is done. `deploy/` is a FastAPI and Docker scaffold for it. Serving it publicly is optional and not scheduled.
 
-### Checkpoints
-- Wrap inference in FastAPI (upload image → calibrated probability + Kramer zone)
-- Dockerize
-- Deploy to Hugging Face Spaces or Fly.io
-- Thin Streamlit UI: upload → calibrated probability + temperature-scaled uncertainty + Kramer zone overlay
-- Record a 2-min Loom walking through the calibration + brightness-fairness audit
-- Pin the live URL in this README and LinkedIn
+### What exists
+- `deploy/` wraps inference in FastAPI (upload an image, get a class probability)
+- Dockerfile and a Fly config are in that folder
+- There is no public URL, and none is promised
 
-### Deliverables
-- Live deployed Kramer demo (public URL)
-- Loom walkthrough
+### If this gets picked up later
+- Deploy the existing container somewhere, or leave it as a local demo
+- A small UI is optional. The notebooks already show calibration and the brightness proxy.
 
 ---
 
 ## Phase 2c — Quantization & Edge Benchmarking (NEW)
 
-**Goal:** Show production-ML understanding beyond `model.fit()`. Maps directly to AI Engineering Ch. 9 (active chapter) and to a healthtech company's on-device hardware INT8 constraint.
+**Goal:** Show the steps after `model.fit()`: export, quantize, and measure latency, size, and accuracy against FP32. This is AI Engineering Ch. 9 applied to Kramer.
 
 ### Checkpoints
 - ONNX export of the Kramer model
@@ -268,7 +265,7 @@ Most image-based specialist CNNs — clinical photos — are all 2D image classi
 Late fusion of pieces already built:
 - Kramer (image CNN) — done
 - EMG fatigue (1D signal CNN) — done
-- Synthetic Bhutani-style tabular threshold rules (simple scorer, not a full model)
+- A synthetic tabular score (a few threshold rules, not a trained model)
 
 → calibrated probability → SHAP attribution on a synthetic patient.
 
@@ -336,16 +333,16 @@ See [resources/reading-list.md](resources/reading-list.md) for full list. Priori
 - Phase 4 — Audio ML — too far from the deployment/fusion story. Parked until after fall applications.
 - McKinney Ch. 8/10/11 cover-to-cover — pull just-in-time for the Phase 5-lite demo, don't pre-read.
 - Stage 1.1 probability sprint — cap at "can explain to a teammate without notes" (the bar already set for this track). Don't let it become a hiding-in-prep activity.
-- Stage 7 of the healthtech company's CLAUDE.md context (neuro-symbolic AI, offline RL, federated learning, causal graphs) — signals depth but isn't on the fall-applications critical path. Save for after offers.
+- Neuro-symbolic methods, offline RL, federated learning, and causal graphs. Interesting, and not required for the projects in this repo.
 
 ---
 
 ## Progress markers
 
-**Job-search-pivot markers (active, see above):**
-- **This week:** Kramer deployed to a public URL + Loom recorded
-- **+2-3 days after that:** INT8 quantization benchmark published (`deployment.md`)
-- **+2-3 weeks after that:** Vertical-slice multi-modal fusion demo shipped (notebook + write-up)
+**Optional follow-ups (no dates):**
+- Serve the Kramer model from `deploy/` if a public URL is actually useful
+- Integer quantization notes, if Ch. 9 gets a hands-on pass
+- A short fusion notebook using Kramer, EMG fatigue, and synthetic tabular inputs
 
 **Original curriculum markers (Phase 3/4 portions now parked, see "What to deprioritize"):**
 - **End of Week 3:** Can load a CSV of vitals, resample to 1Hz, compute rolling HRV features, plot
@@ -358,7 +355,7 @@ See [resources/reading-list.md](resources/reading-list.md) for full list. Priori
 
 ## Transferable signal for big tech
 
-- *Built a prototype neonatal jaundice classifier using transfer learning, demonstrating the architecture and training pipeline for production CNN deployment in medical edge AI.*
+- *Trained a HAM10000 skin-lesion classifier with transfer learning, class weighting, a calibration check, and a brightness-proxy audit, and stated why it is not a clinical jaundice model.*
 - *Built a multi-modal early sepsis warning system fusing physiological time-series and computer vision, with calibrated probability outputs and demographic fairness analysis, validated against PhysioNet open data.*
 - *Designed an evaluation framework with subgroup fairness metrics, calibration analysis, and SHAP-based explainability for clinical ML models.*
 

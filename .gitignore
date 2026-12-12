@@ -1,10 +1,10 @@
 # Textbooks (copyrighted PDFs etc. — never push)
 textbooks/
 
-# Personal context for Claude (contains internal employer references — never push)
+# Local private notes (never push)
 prevtexts.md
 CLAUDE.md
-healthtech documents
+private/
 
 
 # Data files (public datasets are downloaded fresh, not committed)
@@ -58,5 +58,4 @@ mlruns/
 .claude/*
 !.claude/skills/
 !.claude/skills/**
-
 

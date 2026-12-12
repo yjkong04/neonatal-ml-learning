@@ -42,7 +42,7 @@ class _ResBlock(nn.Module):
 
 class CNNEMGFatigue(nn.Module):
     """
-    CNN-EMG-Fatigue specialist module.
+    1D CNN for respiratory-muscle fatigue on a synthetic EMG window.
 
     Args:
         n_det_features: size of deterministic feature vector (default 5)
