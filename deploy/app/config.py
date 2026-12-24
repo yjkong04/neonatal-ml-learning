@@ -23,10 +23,9 @@ CLASS_DISPLAY_NAMES = {
     "vasc": "Vascular lesion",
 }
 
-# Learned on the val set for the frozen Run 2 snapshot in
-# projects/kramer-classifier/results/run2_metrics.json.
+# Learned on the val set in notebooks/05-temperature-scaling.ipynb.
 # T < 1 because the class-weighted model (Run 2) is underconfident.
-TEMPERATURE = 0.8320
+TEMPERATURE = 0.8363
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]

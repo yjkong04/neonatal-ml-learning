@@ -10,7 +10,7 @@ Dates below are when the work happened. They are not a schedule.
 |---|---|
 | McKinney Ch. 4 (NumPy) | done |
 | McKinney Ch. 5 (pandas intro) | done |
-| Kramer classifier | done. 70.3% test accuracy, ECE 0.088, fairness proxy and calibration notebooks |
+| Kramer classifier | done. 72.4% test accuracy, ECE 0.083, fairness proxy and calibration notebooks |
 | EMG fatigue detector | done on synthetic data: CNN and concept bottleneck |
 | AI Engineering Ch. 2, 3, 4 | notes written |
 | AI Engineering Ch. 8, 9, 10 | notes started |
