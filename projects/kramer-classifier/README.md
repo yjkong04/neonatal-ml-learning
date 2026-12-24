@@ -85,7 +85,7 @@ ECE (10 bins) **= 0.0883**. Mean confidence 0.6204, mean accuracy 0.7029 — the
 
 ![Reliability diagram](results/calibration_reliability.png)
 
-The committed reliability diagram and test confusion matrix were saved from an earlier local run. The frozen numbers above are the ones in `run2_metrics.json`.
+The committed reliability diagram, test confusion matrix, and temperature-scaling figure were regenerated from the Space ONNX evaluation that matches this frozen checkpoint. The frozen numbers above are the ones in `run2_metrics.json`.
 
 0.088 is large enough that a threshold on the raw softmax would be misleading. Temperature scaling does not change accuracy.
 
@@ -105,7 +105,7 @@ Run 3 trains with aggressive lighting augmentation on top of Run 2's class weigh
 
 `brightness=0.5` means the model sees images at 50–150% of original exposure during training — covers underexposed bedside photos and overexposed fluorescent-lit nurseries.
 
-Benchmarked by brightness tertile (same proxy as the fairness audit below). A smaller gap across dark/medium/light bins = better robustness to real-world lighting variation. See [notebooks/04-lighting-robustness.ipynb](notebooks/04-lighting-robustness.ipynb) and `results/lighting_robustness_comparison.png` for the full comparison.
+Benchmarked by brightness tertile (same proxy as the fairness audit below). A smaller gap across dark/medium/light bins = better robustness to real-world lighting variation. See [notebooks/04-lighting-robustness.ipynb](notebooks/04-lighting-robustness.ipynb) and `results/lighting_robustness_comparison.png` for the full comparison. The committed chart uses the frozen Run 2 bins (gap **0.037**). Run 3 bars are the notebook 04 saved outputs (gap **0.118**); `results/v3/best_model.pt` is not in this checkout, so Run 3 was not re-scored.
 
 Possible follow-ups, none of them done: (1) CLAHE illumination normalization at inference, no retraining needed; (2) test-time augmentation over lighting variants; (3) a real check would need neonatal photos under controlled lighting, which this dataset does not have.
 
