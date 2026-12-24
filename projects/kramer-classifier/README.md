@@ -48,42 +48,46 @@ Data setup instructions in [NOTES.md](NOTES.md). `data/` is gitignored — image
 
 ### Validation set — Run 1 vs Run 2 (the class-weighting comparison)
 
+Frozen Run 2 numbers live in [`results/run2_metrics.json`](results/run2_metrics.json). The checkpoint is `results/v2/best_model.pt`, SHA-256 `c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9`. The `.pt` is gitignored. The older 0.7244 / 0.0833 and 0.7136 / 0.0690 snapshots are retired.
+
 | Metric | Run 1 — no weighting | Run 2 — class-weighted |
 |---|---|---|
-| Val accuracy | 0.7964 | 0.7027 |
-| Macro-avg F1 | 0.44 | 0.47 |
-| `df` recall | 0.18 | 0.55 |
-| `vasc` recall | 0.07 | 0.67 |
-| `mel` recall | 0.24 | 0.40 |
-| `nv` recall | 0.96 | 0.78 |
+| Val accuracy | 0.7964 | 0.6938 |
+| Macro-avg F1 | 0.44 | 0.46 |
+| `df` recall | 0.18 | 0.64 |
+| `vasc` recall | 0.07 | 0.47 |
+| `mel` recall | 0.24 | 0.47 |
+| `nv` recall | 0.96 | 0.75 |
 
-Run 1 looks better on raw accuracy, but it's mostly predicting `nv` for everything — the dominant class makes that strategy "work." Run 2's accuracy drops because the model stops cheating, and minority-class recall jumps 2-9× in exchange. That tradeoff is the whole point of the comparison.
+Run 1 looks better on raw accuracy, but it's mostly predicting `nv` for everything — the dominant class makes that strategy "work." Run 2's accuracy drops because the model stops cheating, and minority-class recall rises in exchange (`df` 0.18 to 0.64, `vasc` 0.07 to 0.47). That tradeoff is the whole point of the comparison.
 
 ![Run 1 vs Run 2 confusion matrices](results/comparison.png)
 
 ### Held-out test — Run 2 (the winning model)
 
-Test accuracy **0.7244**, macro-F1 **0.474**. Slightly *higher* than val (0.7027), so no overfitting.
+Test accuracy **0.7029** (788 / 1121), macro-F1 **0.473**. Slightly higher than val (0.6938).
 
 | class | test recall | precision | support |
 |---|---|---|---|
-| `nv` | 0.789 | 0.973 | 811 |
-| `mel` | 0.587 | 0.289 | 92 |
-| `bcc` | 0.592 | 0.475 | 49 |
-| `bkl` | 0.550 | 0.488 | 109 |
-| `akiec` | 0.543 | 0.463 | 35 |
-| `vasc` | 0.571 | 0.320 | 14 |
-| `df` | 0.182 | 0.077 | 11 |
+| `nv` | 0.758 | 0.982 | 811 |
+| `mel` | 0.457 | 0.328 | 92 |
+| `bcc` | 0.612 | 0.423 | 49 |
+| `bkl` | 0.532 | 0.483 | 109 |
+| `akiec` | 0.771 | 0.284 | 35 |
+| `vasc` | 0.786 | 0.355 | 14 |
+| `df` | 0.455 | 0.100 | 11 |
 
-`df` is the worst class on both axes (when the model says `df` it's wrong 92% of the time, and it only catches 18% of true `df`). But test support for `df` and `vasc` is in the low double digits, so per-class numbers swing several percentage points per misclassification — quote them with support attached.
+`df` is still the weakest class on precision (when the model says `df` it is wrong 90% of the time). Test support for `df` and `vasc` is in the low double digits, so per-class numbers swing several percentage points per misclassification — quote them with support attached.
 
 ### Calibration
 
-ECE (10 bins) **= 0.0833**. Mean confidence 0.6418, mean accuracy 0.7244 — the model is **underconfident** on average (gap ≈ -8pp). The class weighting that fixed minority-class recall also spread probability mass across classes, lowering the max-softmax confidence per prediction without changing the argmax.
+ECE (10 bins) **= 0.0883**. Mean confidence 0.6204, mean accuracy 0.7029 — the model is **underconfident** on average. Temperature scaling on the val set learned `T` = 0.8320 and lowered test ECE to 0.0560. The class weighting that raised minority-class recall also spread probability mass across classes, lowering the max-softmax confidence per prediction without changing the argmax.
 
 ![Reliability diagram](results/calibration_reliability.png)
 
-0.083 is large enough that a threshold on the raw softmax would be misleading. Temperature scaling on a held-out calibration split is the usual fix, and it does not change accuracy.
+The committed reliability diagram and test confusion matrix were saved from an earlier local run. The frozen numbers above are the ones in `run2_metrics.json`.
+
+0.088 is large enough that a threshold on the raw softmax would be misleading. Temperature scaling does not change accuracy.
 
 ### Lighting robustness — Run 2 vs Run 3
 
@@ -111,11 +115,11 @@ Possible follow-ups, none of them done: (1) CLAHE illumination normalization at 
 
 | brightness bin | accuracy | mean confidence | n |
 |---|---|---|---|
-| dark | 0.751 | 0.624 | 374 |
-| medium | 0.735 | 0.668 | 373 |
-| light | 0.687 | 0.633 | 374 |
+| dark | 0.714 | 0.603 | 374 |
+| medium | 0.716 | 0.644 | 373 |
+| light | 0.679 | 0.615 | 374 |
 
-6.4pp gap between best (dark) and worst (light) bins. Counterintuitive on the surface, but in HAM10000 brightness mostly tracks **lesion color** (high-contrast lesions against pale skin tend to fall in the "light" bin), not patient skin tone. So this is the technique demo, not a finding: the analysis pipeline works, the proxy is too weak to draw conclusions about real skin-tone bias. A real audit needs Fitzpatrick-labeled neonatal data.
+3.7pp gap between best (medium) and worst (light) bins. Counterintuitive on the surface, but in HAM10000 brightness mostly tracks **lesion color** (high-contrast lesions against pale skin tend to fall in the "light" bin), not patient skin tone. So this is the technique demo, not a finding: the analysis pipeline works, the proxy is too weak to draw conclusions about real skin-tone bias. A real audit needs Fitzpatrick-labeled neonatal data.
 
 ![Per-tone recall](results/fairness_recall_by_tone.png)
 
@@ -123,7 +127,7 @@ Possible follow-ups, none of them done: (1) CLAHE illumination normalization at 
 
 - HAM10000 is **adult dermoscopy imagery**, not **neonatal jaundice**. Visual cues overlap (skin tone, pigmentation, color gradients), but the clinical task is different. A model trained here cannot be used clinically.
 - HAM10000 ships no Fitzpatrick skin tone labels, so the fairness notebook uses a brightness proxy that mostly tracks lesion color rather than patient skin tone. The pipeline is the right pipeline; the proxy is weak.
-- ECE of 0.083 means the probabilities are not ready to threshold. The notebook measures calibration; temperature scaling is the recalibration step.
+- ECE of 0.088 means the probabilities are not ready to threshold. The notebook measures calibration; temperature scaling is the recalibration step.
 - Per-class support on `df` (11) and `vasc` (14) is too small to read those numbers with much confidence.
 - The lighting robustness benchmark (Run 3) uses the same brightness-proxy tertiles as the fairness audit. In HAM10000 this mostly tracks lesion color rather than ambient light. The technique is right; measuring it on neonatal data captured under varied lighting is the real validation.
 
@@ -153,6 +157,8 @@ kramer-classifier/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
     ├── v2_confusion_matrix.png
+    ├── run2_metrics.json            (frozen Run 2 snapshot)
+    ├── v2/best_model.pt             (gitignored Run 2 checkpoint)
     ├── v3/best_model.pt             (Run 3 checkpoint, after running notebook 04)
     ├── comparison.png
     └── lighting_robustness_comparison.png  (Run 2 vs Run 3 brightness-bin chart)
@@ -182,6 +188,6 @@ Run notebooks in order: 01 → 02 → 03.
 ## How this project was validated
 
 - Reproducible from a clean clone: all code and scripts are in this repo; data setup is in NOTES.md
-- Test-set accuracy: 72.4% on the class-weighted model (Run 2), with full per-class breakdown in Results above
-- Limitations explicitly stated: dataset mismatch (adult dermoscopy vs. neonatal jaundice), proxy fairness metric, ECE of 0.083
+- Test-set accuracy: 70.3% on the class-weighted model (Run 2), with full per-class breakdown in Results above
+- Limitations explicitly stated: dataset mismatch (adult dermoscopy vs. neonatal jaundice), proxy fairness metric, ECE of 0.088
 - Fairness audit present with honest framing about what HAM10000 can and cannot tell us about skin-tone bias in neonates
