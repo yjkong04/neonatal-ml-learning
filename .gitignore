@@ -56,6 +56,7 @@ mlruns/
 .env
 .env.local
 .claude/*
+!.claude/settings.json
 !.claude/skills/
 !.claude/skills/**
 
