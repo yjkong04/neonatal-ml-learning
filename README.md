@@ -4,13 +4,15 @@ The main project in this repo is a transfer-learning classifier for the HAM10000
 
 I do applied ML on clinical signals at a healthtech company. Everything committed here uses public datasets (PhysioNet, ISIC, Kaggle) or synthetic data. No employer data, code, or documents are included.
 
+**Live interactive demo:** [Hugging Face Space — neonatal jaundice severity classifier](https://huggingface.co/spaces/yjkong04/neonatal-jaundice-severity-classifier) (browser ONNX inference; images stay on-device).
+
 ## Results
 
-Held-out test accuracy is **72.4%** (macro-F1 **0.474**) with a class-weighted ResNet50. An unweighted run scored higher validation accuracy (0.796) by mostly predicting the dominant class (`nv`, about 72% of training data). Class weighting lowered validation accuracy to 0.703 and raised minority-class recall by about 2 to 9 times (`df` recall 0.18 to 0.55, `vasc` 0.07 to 0.67).
+Held-out test accuracy is **71.36%** (macro-F1 **0.453**) with a class-weighted ResNet50. An unweighted run scored higher validation accuracy (0.796) by mostly predicting the dominant class (`nv`, about 72% of training data). Class weighting lowered validation accuracy to 0.703 and raised minority-class recall by about 2 to 9 times (`df` recall 0.18 to 0.55, `vasc` 0.07 to 0.67).
 
-Expected calibration error on the test set is **0.083** (10 bins). The class-weighted model is underconfident on average (mean confidence 0.642, mean accuracy 0.724). Temperature scaling is in notebook 05. It changes the probabilities, not the accuracy.
+Expected calibration error on the test set is **0.0690** (10 bins) before temperature scaling. The class-weighted model is underconfident on average (mean confidence 0.647, mean accuracy 0.714). Temperature scaling in notebook 05 learns **T = 0.8363** on the validation set and lowers test ECE to **0.0332**. It changes the probabilities, not the accuracy.
 
-A brightness-tertile audit (not a Fitzpatrick audit) shows a 6.4 percentage point accuracy gap between the best and worst bins. In HAM10000 that proxy mostly tracks lesion color, not patient skin tone.
+A brightness-tertile audit (not a Fitzpatrick audit) shows a 5.8 percentage point accuracy gap between the best and worst bins. In HAM10000 that proxy mostly tracks lesion color, not patient skin tone.
 
 Full tables, confusion matrices, and the lighting comparison: [`projects/kramer-classifier/`](projects/kramer-classifier/).
 
@@ -29,7 +31,7 @@ The Kramer name refers to the Kramer dermal zones for neonatal jaundice (Kramer 
 - Adult dermoscopy is not neonatal skin, and it is not jaundice. The model cannot be used clinically.
 - HAM10000 has no Fitzpatrick labels. The brightness proxy is too weak to support a skin-tone fairness claim.
 - Rare classes have tiny test support (`df` 11, `vasc` 14), so those per-class numbers move a lot with a few errors.
-- An ECE of 0.083 means the reported probabilities are not reliable enough to threshold. Temperature scaling does not fix the dataset mismatch.
+- An ECE of 0.0690 means the reported probabilities are not reliable enough to threshold. Temperature scaling lowers ECE to 0.0332 but does not fix the dataset mismatch.
 - Lighting augmentation is scored with the same brightness proxy, so it does not prove robustness on real bedside photos.
 
 ## Rest of the repo
