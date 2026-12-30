@@ -1,0 +1,91 @@
+{
+  "checkpoint_path": "projects/kramer-classifier/results/v2/best_model.pt",
+  "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "pt_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "deploy_copy_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "split_seed": 42,
+  "n_train": 5229,
+  "n_val": 1120,
+  "n_test": 1121,
+  "n_test_correct": 788,
+  "val_accuracy": 0.69375,
+  "test_accuracy": 0.7029438001784122,
+  "macro_f1": 0.47321803232538173,
+  "per_class": {
+    "akiec": {
+      "precision": 0.28421052631578947,
+      "recall": 0.7714285714285715,
+      "support": 35
+    },
+    "bcc": {
+      "precision": 0.4225352112676056,
+      "recall": 0.6122448979591837,
+      "support": 49
+    },
+    "bkl": {
+      "precision": 0.48333333333333334,
+      "recall": 0.5321100917431193,
+      "support": 109
+    },
+    "df": {
+      "precision": 0.1,
+      "recall": 0.45454545454545453,
+      "support": 11
+    },
+    "mel": {
+      "precision": 0.328125,
+      "recall": 0.45652173913043476,
+      "support": 92
+    },
+    "nv": {
+      "precision": 0.9824281150159745,
+      "recall": 0.7583230579531443,
+      "support": 811
+    },
+    "vasc": {
+      "precision": 0.3548387096774194,
+      "recall": 0.7857142857142857,
+      "support": 14
+    }
+  },
+  "ece_raw": 0.08829160360328646,
+  "temperature": 0.8320481732135729,
+  "ece_after_t": 0.05603519113971972,
+  "mean_confidence_raw": 0.6203644275665283,
+  "mean_confidence_after_t": 0.6692011952400208,
+  "brightness_bins": {
+    "dark": {
+      "accuracy": 0.713903743315508,
+      "n": 374,
+      "mean_confidence": 0.6026215553283691
+    },
+    "medium": {
+      "accuracy": 0.7158176943699732,
+      "n": 373,
+      "mean_confidence": 0.643611490726471
+    },
+    "light": {
+      "accuracy": 0.679144385026738,
+      "n": 374,
+      "mean_confidence": 0.6149225234985352
+    }
+  },
+  "brightness_gap": 0.036673309343235205,
+  "pt_onnx_argmax_agree": null,
+  "eval_transforms": "src/data.py get_transforms(train=False): Resize(256), CenterCrop(224), ImageNet normalize",
+  "ece_bins": 10,
+  "retired_snapshots": {
+    "notebook_03_first_run": {
+      "test_accuracy": 0.7244,
+      "ece_raw": 0.0833
+    },
+    "notebooks_04_05_saved_outputs": {
+      "test_accuracy": 0.7136,
+      "macro_f1": 0.453,
+      "ece_raw": 0.0690,
+      "temperature": 0.8363
+    }
+  },
+  "notes": "Frozen Run 2 snapshot. The .pt is gitignored and is not committed. Laptop eval of results/v2/best_model.pt (SHA-256 c8995f7a…ab91f9, identical to deploy/model/best_model.pt) on the seed-42 split produced test accuracy 0.7029 (788/1121), macro-F1 0.4732, raw ECE 0.0883, and val accuracy 0.6938. Temperature, post-T ECE, per-class test metrics, and brightness bins were recomputed on this checkout from the Space model.onnx, whose headline test accuracy, macro-F1, raw ECE, mean confidence, and val accuracy match that laptop .pt eval. PyTorch vs ONNX argmax agreement was not rechecked here because the .pt is absent from this checkout. Older 0.7244 / 0.0833 and 0.7136 / 0.0690 snapshots are retired."
+}

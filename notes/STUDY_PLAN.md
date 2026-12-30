@@ -115,7 +115,7 @@ Not a phase — runs alongside whatever phase is active, the same way the AI Eng
 
 **Ranked for interview value (job-search lens):**
 1. Linear algebra intuition for attention/embeddings — current weakest gap based on what's actually in the repo
-2. Probability + calibration math — already demonstrated (Kramer ECE 0.083 in the README is the proof; Stage 1.1 sprint caps here, see "What to deprioritize")
+2. Probability + calibration math — already demonstrated (Kramer ECE 0.088 in the README is the proof; Stage 1.1 sprint caps here, see "What to deprioritize")
 3. Basic optimization (gradients, chain rule → backprop) — light touch only
 
 Cap at ~3-4 hrs/week background — this is not the bottleneck for fall applications, the deployment and fusion-demo work is.
@@ -170,7 +170,7 @@ A lot of clinical photo tasks are the same kind of problem: 2D classification wi
 - ImageNet pretrained weights via `torchvision.models`
 
 ### Deliverables
-- **Portfolio project: Kramer classifier** ✅ — 72.4% test acc, ECE 0.083, fairness + calibration
+- **Portfolio project: Kramer classifier** ✅ — 70.3% test acc, ECE 0.088, fairness + calibration
 - Notebook: raw PyTorch image classifier (post-sprint deepening)
 - Notebook: data augmentation experiments
 
