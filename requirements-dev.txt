@@ -1,0 +1,2 @@
+# Lightweight deps for `make check` / `make ci` (not the full ML stack).
+pytest>=8,<10
