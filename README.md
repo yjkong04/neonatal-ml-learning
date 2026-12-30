@@ -41,7 +41,7 @@ Full tables, confusion matrices, and the lighting comparison: [`projects/kramer-
 
 - Adult dermoscopy is not neonatal skin, and it is not jaundice. The model cannot be used clinically.
 - HAM10000 has no Fitzpatrick labels. The brightness proxy is too weak to support a skin-tone fairness claim.
-- Rare classes have tiny test support (`df` 11, `vasc` 14), so those per-class numbers move a lot with a few errors.
+- Rare classes have tiny test support (`df` 11, `vasc` 14), so those per-class numbers move a lot with a few errors. `df` recall 0.455 has bootstrap 95% CI 0.125–0.769.
 - An ECE of 0.088 means the reported probabilities are not reliable enough to threshold. Temperature scaling lowers ECE to 0.0560 and does not fix the dataset mismatch.
 - Lighting augmentation is scored with the same brightness proxy, so it does not prove robustness on real bedside photos. Run 3 widened the brightness-bin gap.
 

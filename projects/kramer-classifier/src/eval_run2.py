@@ -62,7 +62,7 @@ def ece_score(probs: np.ndarray, labels: np.ndarray, n_bins: int = ECE_BINS) -> 
 
 def download_onnx(dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    print(f"Downloading Space model.onnx to {dest}")
+    print(f"Downloading Space model.onnx to {dest}", flush=True)
     urllib.request.urlretrieve(SPACE_ONNX_URL, dest)
     digest = file_sha256(dest)
     if digest != SPACE_ONNX_SHA256:
@@ -100,7 +100,7 @@ def locate_pt(explicit: Path | None) -> Path | None:
             digest = file_sha256(path)
             if digest == FROZEN_PT_SHA256:
                 return path
-            print(f"{path} SHA-256 {digest} does not match the frozen checkpoint; ignoring it.")
+            print(f"{path} SHA-256 {digest} does not match the frozen checkpoint; ignoring it.", flush=True)
     return None
 
 
@@ -259,7 +259,7 @@ def main() -> int:
     onnx_summary = None
 
     if pt_path is not None:
-        print(f"Scoring hashed checkpoint {pt_path}")
+        print(f"Scoring hashed checkpoint {pt_path}", flush=True)
         _, pt_probs, pt_labels = score_pytorch(pt_path, loader)
         pt_summary = summarize(pt_probs, pt_labels)
         print("PyTorch vs frozen JSON")
@@ -267,10 +267,11 @@ def main() -> int:
     else:
         print(
             "Hashed results/v2/best_model.pt is missing. "
-            "Scoring the public Space ONNX instead. The .pt is not published from this repo."
+            "Scoring the public Space ONNX instead. The .pt is not published from this repo.",
+            flush=True,
         )
 
-    print(f"Scoring Space ONNX {onnx_path}")
+    print(f"Scoring Space ONNX {onnx_path}", flush=True)
     _, onnx_probs, onnx_labels = score_onnx(onnx_path, loader)
     onnx_summary = summarize(onnx_probs, onnx_labels)
     print("ONNX vs frozen JSON")

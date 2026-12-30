@@ -69,19 +69,30 @@ Run 1 looks better on raw accuracy, but it's mostly predicting `nv` for everythi
 
 ### Held-out test — Run 2 (the winning model)
 
-Test accuracy **0.7029** (788 / 1121), macro-F1 **0.473**. Slightly higher than val (0.6938).
+Test accuracy **0.7029** (788 / 1121), macro-F1 **0.473**. Slightly higher than val (0.6938). Bootstrap 95% intervals (2000 resamples, seed 42) are in [`results/run2_intervals.json`](results/run2_intervals.json). Rebuild with `python3 src/eval_intervals.py --metadata /path/to/HAM10000_metadata.csv`.
 
-| class | test recall | precision | support |
-|---|---|---|---|
-| `nv` | 0.758 | 0.982 | 811 |
-| `mel` | 0.457 | 0.328 | 92 |
-| `bcc` | 0.612 | 0.423 | 49 |
-| `bkl` | 0.532 | 0.483 | 109 |
-| `akiec` | 0.771 | 0.284 | 35 |
-| `vasc` | 0.786 | 0.355 | 14 |
-| `df` | 0.455 | 0.100 | 11 |
+| class | test recall | 95% CI | precision | support |
+|---|---|---|---|---|
+| `nv` | 0.758 | 0.729–0.788 | 0.982 | 811 |
+| `mel` | 0.457 | 0.357–0.557 | 0.328 | 92 |
+| `bcc` | 0.612 | 0.473–0.745 | 0.423 | 49 |
+| `bkl` | 0.532 | 0.434–0.625 | 0.483 | 109 |
+| `akiec` | 0.771 | 0.622–0.903 | 0.284 | 35 |
+| `vasc` | 0.786 | 0.538–1.000 | 0.355 | 14 |
+| `df` | 0.455 | 0.125–0.769 | 0.100 | 11 |
+
+Accuracy 95% CI is 0.677–0.729. Macro-F1 95% CI is 0.428–0.514. `df` recall 0.455 on 11 images has interval 0.125–0.769, so that point estimate cannot carry a rare-class headline by itself.
 
 `df` is still the weakest class on precision (when the model says `df` it is wrong 90% of the time). Test support for `df` and `vasc` is in the low double digits, so per-class numbers swing several percentage points per misclassification — quote them with support attached.
+
+Label-quality slice on the same test predictions (`dx_type`):
+
+| slice | n | accuracy | 95% CI | macro-F1 |
+|---|---|---|---|---|
+| `histo` | 462 | 0.439 | 0.394–0.483 | 0.390 |
+| not `histo` | 659 | 0.888 | 0.862–0.910 | 0.361 |
+
+The non-`histo` slice is mostly `nv` (610 / 659), which is why its accuracy is high and its macro-F1 is not. `histo` is a quality slice, not a second clinical test. `prepare_data.py` drops 2545 extra views (`drop_duplicates(lesion_id)`), so one lesion never sits in two folds.
 
 ### Calibration
 
@@ -158,12 +169,14 @@ kramer-classifier/
 │   ├── model.py                    ResNet50 with frozen backbone
 │   ├── train.py                    training loop
 │   ├── evaluate.py                 metrics, confusion matrix
-│   └── eval_run2.py                one-command frozen Run 2 eval
+│   ├── eval_run2.py                one-command frozen Run 2 eval
+│   └── eval_intervals.py           bootstrap CIs and dx_type slices
 └── results/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
     ├── v2_confusion_matrix.png
     ├── run2_metrics.json            (frozen Run 2 snapshot)
+    ├── run2_intervals.json          (bootstrap CIs and histo slice)
     ├── v2/best_model.pt             (gitignored Run 2 checkpoint)
     ├── v3/best_model.pt             (Run 3 checkpoint, after running notebook 04)
     ├── comparison.png

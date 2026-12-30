@@ -45,3 +45,9 @@ The command checks `results/run2_metrics.json`. It uses `results/v2/best_model.p
 The `.pt` is gitignored and is not published from this repository. The ONNX is the file a clone can fetch today.
 
 See [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) for Run 1, Run 2, Run 3, temperature scaling, and retired snapshots.
+
+Bootstrap intervals and the `dx_type` slice:
+
+```bash
+python3 src/eval_intervals.py --metadata ~/Downloads/dataverse_files/HAM10000_metadata
+```
