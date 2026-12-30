@@ -14,6 +14,7 @@ if str(SRC) not in sys.path:
 from eval_fairness import provenance_from_cache  # noqa: E402
 from eval_onnx_parity import disagreement_is_tie  # noqa: E402
 from eval_run2 import FROZEN_PT_SHA256, SPACE_ONNX_SHA256  # noqa: E402
+from run_ablation import default_epoch_budget_note  # noqa: E402
 
 
 class FakeCache(dict):
@@ -53,8 +54,21 @@ def test_tie_requires_both_models_and_the_disagreed_pair():
     assert not disagreement_is_tie(pt_other, onnx_other, pt_cls=2, onnx_cls=1)
 
 
+def test_one_epoch_note_does_not_claim_five_epochs():
+    note = default_epoch_budget_note(1)
+    assert "Five epochs" not in note
+    assert "1 epoch" in note
+
+
+def test_five_epoch_note_keeps_notebook_budget():
+    note = default_epoch_budget_note(5)
+    assert "Five epochs matches notebook 02" in note
+
+
 if __name__ == "__main__":
     test_cache_provenance_reads_recorded_pt_source()
     test_cache_provenance_reads_recorded_onnx_source()
     test_tie_requires_both_models_and_the_disagreed_pair()
+    test_one_epoch_note_does_not_claim_five_epochs()
+    test_five_epoch_note_keeps_notebook_budget()
     print("ok")

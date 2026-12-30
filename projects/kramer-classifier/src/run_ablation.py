@@ -72,6 +72,20 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
 
 
+def default_epoch_budget_note(epochs: int) -> str:
+    """Describe the epoch budget when --epoch-note is omitted."""
+    if epochs == EPOCHS:
+        return (
+            "Five epochs matches notebook 02. That budget may be short for last-block unfreeze; "
+            "the budget was kept fixed rather than trained longer."
+        )
+    unit = "epoch" if epochs == 1 else "epochs"
+    return (
+        f"{epochs} {unit} used as the shared budget for this invocation. "
+        "The notebook 02 five-epoch budget is the default when --epochs is omitted."
+    )
+
+
 def build_run_model(spec: dict):
     model = build_model(
         num_classes=len(CLASS_NAMES),
@@ -245,10 +259,7 @@ def main() -> int:
         "lr": LR,
         "batch_size": BATCH_SIZE,
         "seed": SEED,
-        "epoch_budget_note": args.epoch_note or (
-            "Five epochs matches notebook 02. That budget may be short for last-block unfreeze; "
-            "the budget was kept fixed rather than trained longer."
-        ),
+        "epoch_budget_note": args.epoch_note or default_epoch_budget_note(args.epochs),
         "rows": rows,
     }
     out_json = args.out_dir / "ablation_table.json"

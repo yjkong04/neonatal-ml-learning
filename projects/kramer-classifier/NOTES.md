@@ -69,7 +69,8 @@ Macro-F1 retrain and ablation, without replacing the frozen snapshot:
 
 ```bash
 python3 src/run_ablation.py
-# If a 5-epoch run cannot finish, keep one shared budget:
+# If a 5-epoch run cannot finish, keep one shared budget.
+# The stored epoch_budget_note follows --epochs unless --epoch-note is set.
 python3 src/run_ablation.py --epochs 1 --id-suffix _e1 --only frozen_resnet50_macro_f1
 ```
 

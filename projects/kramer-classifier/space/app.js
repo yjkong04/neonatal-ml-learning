@@ -30,6 +30,15 @@
   let pendingImage = null; // image waiting for the model to finish loading
   let expectedClass = null; // HAM10000 code when an example with a known label is scored
   let classifySeq = 0; // ignore completions from an older overlapping run
+  // WASM keeps one active run. Overlapping session.run calls throw
+  // "Session already started" and would fail the latest selection.
+  let inferenceChain = Promise.resolve();
+
+  function queueInference(fn) {
+    const result = inferenceChain.then(fn, fn);
+    inferenceChain = result.catch(() => undefined);
+    return result;
+  }
 
   // Exposed for debugging / automated checks.
   window.jaundiceDemo = { ready: false, lastLogits: null, temperature: TEMPERATURE, classes: CLASSES.map(c => c[0]) };
@@ -151,8 +160,11 @@
       const { rgb, w, h } = imageToRgb(img);
       const { tensor } = window.JaundicePreprocess.preprocess(rgb, w, h);
       const input = new ort.Tensor('float32', tensor, [1, 3, 224, 224]);
-      const out = await session.run({ [session.inputNames[0]]: input });
-      if (seq !== classifySeq) return;
+      const out = await queueInference(() => {
+        if (seq !== classifySeq) return null;
+        return session.run({ [session.inputNames[0]]: input });
+      });
+      if (out == null || seq !== classifySeq) return;
       const logits = out[session.outputNames[0]].data;
       lastResult = { logits: Float32Array.from(logits) };
       window.jaundiceDemo.lastLogits = Array.from(logits);
