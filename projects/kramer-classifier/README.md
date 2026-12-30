@@ -1,14 +1,16 @@
-# Kramer classifier: HAM10000 skin lesions
+# HAM10000 7-class learning demo
 
-A neonatal jaundice severity classifier based on the Kramer dermal staging system.
+This is a 7-class HAM10000 dermoscopy learning demo. It trains a ResNet50 head on public adult skin-lesion photos and reports imbalance, calibration, and a weak brightness proxy.
 
-**Status:** Complete. Reproducible from a clean clone; see NOTES.md for data setup.
+The Kramer name refers to the Kramer dermal zones for neonatal jaundice (Kramer 1969). This project does not train on jaundice photos.
+
+**Status:** Complete as a learning trail. A clone can rebuild the frozen test numbers with `python3 src/eval_run2.py` after the HAM10000 split in [NOTES.md](NOTES.md). Experiment history: [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md).
 
 ---
 
 ## Honest framing (read this first)
 
-This is a learning project, not a deployable model. Public neonatal jaundice imagery is sparse, so training uses the HAM10000 skin lesion dataset as a stand-in. The architecture is a pretrained ResNet50 with a fine-tuned classifier head. The training data is adult dermoscopy, not neonatal jaundice photos.
+This is a learning project, not a deployable model. The architecture is a pretrained ResNet50 with a fine-tuned classifier head. The training data is adult dermoscopy.
 
 **What this project demonstrates:** end-to-end image classification, transfer learning, handling severe class imbalance, evaluation beyond raw accuracy.
 
@@ -50,16 +52,18 @@ Data setup instructions in [NOTES.md](NOTES.md). `data/` is gitignored — image
 
 Frozen Run 2 numbers live in [`results/run2_metrics.json`](results/run2_metrics.json). The checkpoint is `results/v2/best_model.pt`, SHA-256 `c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9`. The `.pt` is gitignored. The older 0.7244 / 0.0833 and 0.7136 / 0.0690 snapshots are retired.
 
+These validation rows are the notebook 02 saved classification reports.
+
 | Metric | Run 1 — no weighting | Run 2 — class-weighted |
 |---|---|---|
-| Val accuracy | 0.7964 | 0.6938 |
-| Macro-avg F1 | 0.44 | 0.46 |
+| Val accuracy | 0.8009 | 0.6938 |
+| Macro-avg F1 | 0.47 | 0.46 |
 | `df` recall | 0.18 | 0.64 |
-| `vasc` recall | 0.07 | 0.47 |
-| `mel` recall | 0.24 | 0.47 |
-| `nv` recall | 0.96 | 0.75 |
+| `vasc` recall | 0.20 | 0.47 |
+| `mel` recall | 0.22 | 0.47 |
+| `nv` recall | 0.95 | 0.75 |
 
-Run 1 looks better on raw accuracy, but it's mostly predicting `nv` for everything — the dominant class makes that strategy "work." Run 2's accuracy drops because the model stops cheating, and minority-class recall rises in exchange (`df` 0.18 to 0.64, `vasc` 0.07 to 0.47). That tradeoff is the whole point of the comparison.
+Run 1 looks better on raw accuracy, but it's mostly predicting `nv` for everything — the dominant class makes that strategy "work." Run 2's accuracy drops because the model stops using that shortcut, and minority-class recall rises in exchange (`df` 0.18 to 0.64, `vasc` 0.20 to 0.47). That tradeoff is the whole point of the comparison. Older write-ups quoted Run 1 val accuracy 0.7964 and `vasc` recall 0.07; those figures do not match the saved notebook 02 report.
 
 ![Run 1 vs Run 2 confusion matrices](results/comparison.png)
 
@@ -137,6 +141,7 @@ Possible follow-ups, none of them done: (1) CLAHE illumination normalization at 
 kramer-classifier/
 ├── README.md                       (this file)
 ├── NOTES.md                        (data download + setup)
+├── EXPERIMENT_LOG.md               (Run 1–3, temperature scaling, retired snapshots)
 ├── requirements.txt
 ├── data/                           (gitignored)
 │   ├── train/  val/  test/
@@ -152,7 +157,8 @@ kramer-classifier/
 │   ├── data.py                     dataloaders + augmentation
 │   ├── model.py                    ResNet50 with frozen backbone
 │   ├── train.py                    training loop
-│   └── evaluate.py                 metrics, confusion matrix
+│   ├── evaluate.py                 metrics, confusion matrix
+│   └── eval_run2.py                one-command frozen Run 2 eval
 └── results/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
@@ -180,14 +186,17 @@ kramer-classifier/
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt           # this requirements.txt is pinned
 # follow NOTES.md to download HAM10000 and run src/prepare_data.py
+python3 src/eval_run2.py                  # rebuild frozen test metrics
 jupyter lab notebooks/
 ```
 
-Run notebooks in order: 01 → 02 → 03.
+`eval_run2.py` uses the hashed `.pt` when it is present. Otherwise it downloads the public Space ONNX. The `.pt` is gitignored and is not published from this repo. Run 3 weights are also missing; notebook 04 keeps the saved Run 3 numbers.
+
+Walkthrough order: [00-demo](notebooks/00-demo.ipynb) → 01 → 02 → 03 → 04 → 05. Experiment history: [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md).
 
 ## How this project was validated
 
-- Reproducible from a clean clone: all code and scripts are in this repo; data setup is in NOTES.md
+- Frozen test metrics can be rebuilt from a clone with `python3 src/eval_run2.py` after the HAM10000 split. The public artifact is the Space ONNX. The hashed `.pt` is gitignored and unpublished.
 - Test-set accuracy: 70.3% on the class-weighted model (Run 2), with full per-class breakdown in Results above
 - Limitations explicitly stated: dataset mismatch (adult dermoscopy vs. neonatal jaundice), proxy fairness metric, ECE of 0.088
 - Fairness audit present with honest framing about what HAM10000 can and cannot tell us about skin-tone bias in neonates

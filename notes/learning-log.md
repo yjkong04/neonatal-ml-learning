@@ -1,6 +1,6 @@
 # Learning log
 
-Personal study notes. The portfolio project is the Kramer skin-lesion classifier, described in the [README](../README.md). The longer roadmap is [STUDY_PLAN.md](STUDY_PLAN.md).
+Personal study notes. The portfolio project is the HAM10000 7-class learning demo, described in the [README](../README.md). The longer roadmap is [STUDY_PLAN.md](STUDY_PLAN.md).
 
 Dates below are when the work happened. They are not a schedule.
 
@@ -10,7 +10,7 @@ Dates below are when the work happened. They are not a schedule.
 |---|---|
 | McKinney Ch. 4 (NumPy) | done |
 | McKinney Ch. 5 (pandas intro) | done |
-| Kramer classifier | done. 70.3% test accuracy, ECE 0.088, fairness proxy and calibration notebooks |
+| HAM10000 7-class learning demo | done. Frozen test accuracy 0.7029, ECE 0.0883, fairness proxy and calibration notebooks |
 | EMG fatigue detector | done on synthetic data: CNN and concept bottleneck |
 | AI Engineering Ch. 2, 3, 4 | notes written |
 | AI Engineering Ch. 8, 9, 10 | notes started |

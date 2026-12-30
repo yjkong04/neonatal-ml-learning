@@ -10,3 +10,4 @@ numpy==2.4.4
 pandas==3.0.2
 jupyterlab==4.5.7
 onnxruntime==1.32.0
+scipy==1.18.1
