@@ -122,11 +122,25 @@ Run 3 trains with aggressive lighting augmentation on top of Run 2's class weigh
 | RandomEqualize | — | p=0.2 |
 | GaussianBlur | — | σ=0.1–1.5 |
 
-`brightness=0.5` means the model sees images at 50–150% of original exposure during training — covers underexposed bedside photos and overexposed fluorescent-lit nurseries.
+`brightness=0.5` means the model sees images at 50–150% of original exposure during training.
 
-Benchmarked by brightness tertile (same proxy as the fairness audit below). A smaller gap across dark/medium/light bins = better robustness to real-world lighting variation. See [notebooks/04-lighting-robustness.ipynb](notebooks/04-lighting-robustness.ipynb) and `results/lighting_robustness_comparison.png` for the full comparison. The committed chart uses the frozen Run 2 bins (gap **0.037**). Run 3 bars are the notebook 04 saved outputs (gap **0.118**); `results/v3/best_model.pt` is not in this checkout, so Run 3 was not re-scored.
+The old tertile chart is still in [notebooks/04-lighting-robustness.ipynb](notebooks/04-lighting-robustness.ipynb) and `results/lighting_robustness_comparison.png`. Frozen Run 2 gap is **0.037**. Saved Run 3 gap is **0.118** and test accuracy **0.6566**. `results/v3/best_model.pt` is missing, so Run 3 was not re-scored. That saved result stays in the table as the augmentation run that made the tertile gap worse.
 
-Possible follow-ups, none of them done: (1) CLAHE illumination normalization at inference, no retraining needed; (2) test-time augmentation over lighting variants; (3) a real check would need neonatal photos under controlled lighting, which this dataset does not have.
+A paired test on the same 1121 test photos, scored from the frozen Run 2 model, is in [`results/run2_lighting_paired.json`](results/run2_lighting_paired.json). Drop is perturbed accuracy minus clean accuracy.
+
+| shift | accuracy | paired drop |
+|---|---|---|
+| clean | 0.7029 | 0 |
+| brightness 0.7 | 0.6949 | −0.008 |
+| brightness 1.3 | 0.5798 | −0.123 |
+| gamma 0.7 | 0.6851 | −0.018 |
+| gamma 1.4 | 0.7012 | −0.002 |
+| warm (R 1.12, B 0.88) | 0.7618 | +0.059 |
+| cool (R 0.88, B 1.12) | 0.6360 | −0.067 |
+
+CLAHE on the clean images drops accuracy to 0.5789. Brightness TTA (0.7 / 1.0 / 1.3) raises accuracy to 0.7181 and raises ECE to 0.165. These photometric shifts are not a bedside lighting study.
+
+![Paired lighting drop](results/lighting_paired_drop.png)
 
 ---
 
@@ -176,7 +190,8 @@ kramer-classifier/
 │   ├── eval_run2.py                one-command frozen Run 2 eval
 │   ├── eval_intervals.py           bootstrap CIs and dx_type slices
 │   ├── score_cache.py              cache val/test logits for later audits
-│   └── eval_calibration.py         calibration split, Brier, classwise ECE
+│   ├── eval_calibration.py         calibration split, Brier, classwise ECE
+│   └── eval_lighting.py            paired lighting, CLAHE, and TTA
 └── results/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
@@ -185,6 +200,8 @@ kramer-classifier/
     ├── run2_intervals.json          (bootstrap CIs and histo slice)
     ├── run2_calibration_audit.json  (T on a split not used to pick the checkpoint)
     ├── calibration_classwise_reliability.png
+    ├── run2_lighting_paired.json    (same-photo lighting shifts)
+    ├── lighting_paired_drop.png
     ├── v2/best_model.pt             (gitignored Run 2 checkpoint)
     ├── v3/best_model.pt             (Run 3 checkpoint, after running notebook 04)
     ├── comparison.png
