@@ -174,6 +174,18 @@ A second measurement uses mean luminance on the outer 12% of the frame (a skin-r
 
 ![Per-tone recall](results/fairness_recall_by_tone.png)
 
+### ONNX, preprocess, and INT8
+
+The public Space ONNX rebuilds the frozen test accuracy 0.7029. Dynamic INT8 shrinks that file from 94 MB to 24 MB. On this CPU, INT8 accuracy was 0.709 and macro-F1 fell to 0.359, with argmax disagreement on 387 / 1121 images. Details: [deployment.md](deployment.md). PyTorch export and parity stay blocked while the hashed `.pt` is unpublished.
+
+### Macro-F1 selection and backbone ablation
+
+The frozen Run 2 snapshot stays the baseline: test accuracy **0.7029**, macro-F1 **0.4732**, selected by val accuracy. A new class-weighted frozen ResNet50 retrain selected the checkpoint by validation macro-F1 (best val macro-F1 0.434 at epoch 3). Held-out test, scored once after selection: accuracy **0.687** (95% CI 0.661–0.713), macro-F1 **0.443** (95% CI 0.399–0.484), `df` recall **0.182** on 11 images, `vasc` recall **0.929** on 14 images. This retrain did not beat the frozen snapshot. Details: [`results/ablation/ablation_table.json`](results/ablation/ablation_table.json).
+
+Last-block unfreeze and frozen EfficientNet-B0 did not finish on this CPU run. The 5-epoch budget was kept; those rows are still open. Grad-CAM on the retrain's `df`→`nv` and `mel`→`nv` errors is in [`results/ablation/gradcam_df_mel_to_nv.png`](results/ablation/gradcam_df_mel_to_nv.png). Heat lands on hair and lesion edges as well as the lesion.
+
+![Grad-CAM df to nv and mel to nv](results/ablation/gradcam_df_mel_to_nv.png)
+
 ## Limitations
 
 - HAM10000 is **adult dermoscopy imagery**, not **neonatal jaundice**. Visual cues overlap (skin tone, pigmentation, color gradients), but the clinical task is different. A model trained here cannot be used clinically.

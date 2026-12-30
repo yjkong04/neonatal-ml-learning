@@ -65,3 +65,10 @@ python3 src/quantize_int8.py
 python3 src/check_preprocess.py
 ```
 
+Macro-F1 retrain and ablation, without replacing the frozen snapshot:
+
+```bash
+python3 src/run_ablation.py
+```
+
+

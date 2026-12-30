@@ -1,0 +1,37 @@
+{
+  "quantization": "dynamic",
+  "weight_type": "QInt8",
+  "fp32_onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "fp32_matches_space": true,
+  "int8_onnx_sha256": "b349ad4f5aeeb3978ec5ac39c09d89cae2f509b07a257f1b106ec1b660da9194",
+  "fp32_bytes": 94007748,
+  "int8_bytes": 23687120,
+  "fp32": {
+    "accuracy": 0.7029438001784122,
+    "macro_f1": 0.47321803232538173,
+    "ece_raw": 0.08829169279756979,
+    "latency": {
+      "batch_size": 1,
+      "n_timed": 32,
+      "median_ms": 371.9439494998369,
+      "mean_ms": 373.32498337480047,
+      "provider": "CPUExecutionProvider"
+    }
+  },
+  "int8": {
+    "accuracy": 0.7091882247992863,
+    "macro_f1": 0.3589498408892475,
+    "ece_raw": 0.0895259619078181,
+    "latency": {
+      "batch_size": 1,
+      "n_timed": 32,
+      "median_ms": 1871.1670474986022,
+      "mean_ms": 1908.020591343643,
+      "provider": "CPUExecutionProvider"
+    }
+  },
+  "argmax_agree": false,
+  "n_argmax_disagree": 387,
+  "wasm_latency": null,
+  "wasm_note": "WASM latency was not measured; CPU ONNX Runtime is the fallback."
+}

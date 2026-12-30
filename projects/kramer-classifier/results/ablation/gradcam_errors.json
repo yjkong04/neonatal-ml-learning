@@ -1,0 +1,18 @@
+{
+  "checkpoint": "results/ablation/frozen_resnet50_macro_f1.pt",
+  "pairs": {
+    "df->nv": [
+      "ISIC_0025373",
+      "ISIC_0031123"
+    ],
+    "mel->nv": [
+      "ISIC_0029397",
+      "ISIC_0030366",
+      "ISIC_0031957",
+      "ISIC_0032921"
+    ]
+  },
+  "n_plotted": 6,
+  "note": "Qualitative grid only. Heat on rulers, ink, or hair is a useful finding. The frozen Run 2 .pt is unpublished, so this grid uses the ablation checkpoint named above.",
+  "figure": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/gradcam_df_mel_to_nv.png"
+}
