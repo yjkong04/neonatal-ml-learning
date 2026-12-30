@@ -1,0 +1,35 @@
+{
+  "n_images": 7,
+  "max_abs_tensor_delta": 4.76837158203125e-07,
+  "images": [
+    {
+      "image": "ISIC_0024511.jpg",
+      "max_abs_delta": 2.384185791015625e-07
+    },
+    {
+      "image": "ISIC_0031362.jpg",
+      "max_abs_delta": 2.384185791015625e-07
+    },
+    {
+      "image": "ISIC_0024594.jpg",
+      "max_abs_delta": 4.76837158203125e-07
+    },
+    {
+      "image": "ISIC_0026419.jpg",
+      "max_abs_delta": 4.76837158203125e-07
+    },
+    {
+      "image": "ISIC_0028355.jpg",
+      "max_abs_delta": 2.384185791015625e-07
+    },
+    {
+      "image": "ISIC_0029961.jpg",
+      "max_abs_delta": 2.384185791015625e-07
+    },
+    {
+      "image": "ISIC_0031668.jpg",
+      "max_abs_delta": 4.76837158203125e-07
+    }
+  ],
+  "note": "torchvision eval transforms vs the committed Space preprocess.js. Pillow and the hand-written bilinear path can still differ on some sizes."
+}

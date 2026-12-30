@@ -51,3 +51,17 @@ Bootstrap intervals and the `dx_type` slice:
 ```bash
 python3 src/eval_intervals.py --metadata ~/Downloads/dataverse_files/HAM10000_metadata
 ```
+
+Metadata fairness tables and the skin-ring luminance check:
+
+```bash
+python3 src/eval_fairness.py --metadata ~/Downloads/dataverse_files/HAM10000_metadata
+```
+
+ONNX export needs the hashed `.pt`. Without it, `python3 src/eval_onnx_parity.py` records that parity is blocked. INT8 and the preprocess check can run from the public Space ONNX and `space/preprocess.js`:
+
+```bash
+python3 src/quantize_int8.py
+python3 src/check_preprocess.py
+```
+

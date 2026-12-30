@@ -1,0 +1,1051 @@
+{
+  "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "scored_from": "cache",
+  "scored_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "n_test": 1121,
+  "caveat": "Not a Fitzpatrick audit and not a neonatal audit. HAM10000 is adult dermoscopy. Age, sex, and localization are the covariates the dataset ships. Full-frame brightness mostly tracks lesion color. The skin-ring measurement is still a proxy: dermoscopy crops can exclude most surrounding skin.",
+  "missing": {
+    "unjoined_rows": 0,
+    "age_missing": 9,
+    "sex_unknown_or_missing": 7,
+    "localization_unknown_or_missing": 32
+  },
+  "sex": {
+    "female": {
+      "n": 501,
+      "accuracy": 0.7345309381237525,
+      "macro_f1": 0.4412403101730781,
+      "recall": {
+        "akiec": {
+          "recall": 0.7777777777777778,
+          "support": 9
+        },
+        "bcc": {
+          "recall": 0.6,
+          "support": 15
+        },
+        "bkl": {
+          "recall": 0.5208333333333334,
+          "support": 48
+        },
+        "df": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "mel": {
+          "recall": 0.59375,
+          "support": 32
+        },
+        "nv": {
+          "recall": 0.781491002570694,
+          "support": 389
+        },
+        "vasc": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.6986027944111777,
+        0.7744510978043913
+      ],
+      "macro_f1_ci95": [
+        0.3638207027849969,
+        0.5072520223398727
+      ]
+    },
+    "male": {
+      "n": 613,
+      "accuracy": 0.6769983686786297,
+      "macro_f1": 0.49076255953138176,
+      "recall": {
+        "akiec": {
+          "recall": 0.7692307692307693,
+          "support": 26
+        },
+        "bcc": {
+          "recall": 0.6176470588235294,
+          "support": 34
+        },
+        "bkl": {
+          "recall": 0.55,
+          "support": 60
+        },
+        "df": {
+          "recall": 0.42857142857142855,
+          "support": 7
+        },
+        "mel": {
+          "recall": 0.38333333333333336,
+          "support": 60
+        },
+        "nv": {
+          "recall": 0.7355769230769231,
+          "support": 416
+        },
+        "vasc": {
+          "recall": 0.9,
+          "support": 10
+        }
+      },
+      "accuracy_ci95": [
+        0.6394779771615008,
+        0.7161500815660685
+      ],
+      "macro_f1_ci95": [
+        0.42973646015030975,
+        0.5403724820201703
+      ]
+    },
+    "unknown": {
+      "n": 7,
+      "accuracy": 0.7142857142857143,
+      "macro_f1": 0.30303030303030304,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": null,
+          "support": 0
+        },
+        "nv": {
+          "recall": 0.8333333333333334,
+          "support": 6
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=7 < 30; accuracy CI skipped"
+    }
+  },
+  "age_band": {
+    "40-60": {
+      "n": 639,
+      "accuracy": 0.7715179968701096,
+      "macro_f1": 0.4539401387453929,
+      "recall": {
+        "akiec": {
+          "recall": 0.7777777777777778,
+          "support": 18
+        },
+        "bcc": {
+          "recall": 0.6923076923076923,
+          "support": 13
+        },
+        "bkl": {
+          "recall": 0.5581395348837209,
+          "support": 43
+        },
+        "df": {
+          "recall": 0.2857142857142857,
+          "support": 7
+        },
+        "mel": {
+          "recall": 0.5897435897435898,
+          "support": 39
+        },
+        "nv": {
+          "recall": 0.812015503875969,
+          "support": 516
+        },
+        "vasc": {
+          "recall": 0.6666666666666666,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.7370892018779343,
+        0.8043818466353677
+      ],
+      "macro_f1_ci95": [
+        0.3789636699736708,
+        0.5219566961626035
+      ]
+    },
+    "<40": {
+      "n": 192,
+      "accuracy": 0.671875,
+      "macro_f1": 0.32619539429421274,
+      "recall": {
+        "akiec": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": 0.6666666666666666,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "df": {
+          "recall": 1.0,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "mel": {
+          "recall": 0.2,
+          "support": 5
+        },
+        "nv": {
+          "recall": 0.6724137931034483,
+          "support": 174
+        },
+        "vasc": {
+          "recall": 0.8571428571428571,
+          "support": 7
+        }
+      },
+      "accuracy_ci95": [
+        0.6041666666666666,
+        0.734375
+      ],
+      "macro_f1_ci95": [
+        0.21466556769850328,
+        0.4190758416924104
+      ]
+    },
+    ">60": {
+      "n": 281,
+      "accuracy": 0.5658362989323843,
+      "macro_f1": 0.48275363979637936,
+      "recall": {
+        "akiec": {
+          "recall": 0.75,
+          "support": 16
+        },
+        "bcc": {
+          "recall": 0.5833333333333334,
+          "support": 36
+        },
+        "bkl": {
+          "recall": 0.5161290322580645,
+          "support": 62
+        },
+        "df": {
+          "recall": 0.5,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "mel": {
+          "recall": 0.375,
+          "support": 48
+        },
+        "nv": {
+          "recall": 0.6371681415929203,
+          "support": 113
+        },
+        "vasc": {
+          "recall": 0.75,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.505338078291815,
+        0.6227758007117438
+      ],
+      "macro_f1_ci95": [
+        0.38574088931053646,
+        0.5559279203740115
+      ]
+    },
+    "missing": {
+      "n": 9,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.3111111111111111,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": null,
+          "support": 0
+        },
+        "nv": {
+          "recall": 0.875,
+          "support": 8
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=9 < 30; accuracy CI skipped"
+    }
+  },
+  "localization": {
+    "abdomen": {
+      "n": 110,
+      "accuracy": 0.8363636363636363,
+      "macro_f1": 0.3781605781605782,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.75,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.5,
+          "support": 6
+        },
+        "nv": {
+          "recall": 0.8585858585858586,
+          "support": 99
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": [
+        0.7636363636363637,
+        0.9
+      ],
+      "macro_f1_ci95": [
+        0.22287227794343545,
+        0.5550528639996722
+      ]
+    },
+    "back": {
+      "n": 225,
+      "accuracy": 0.6355555555555555,
+      "macro_f1": 0.40231298531791143,
+      "recall": {
+        "akiec": {
+          "recall": 0.6666666666666666,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": 0.7368421052631579,
+          "support": 19
+        },
+        "bkl": {
+          "recall": 0.6,
+          "support": 20
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.6521739130434783,
+          "support": 23
+        },
+        "nv": {
+          "recall": 0.6226415094339622,
+          "support": 159
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.5733333333333334,
+        0.6977777777777778
+      ],
+      "macro_f1_ci95": [
+        0.3186884885032652,
+        0.4819699552678216
+      ]
+    },
+    "chest": {
+      "n": 41,
+      "accuracy": 0.4878048780487805,
+      "macro_f1": 0.41635745207173774,
+      "recall": {
+        "akiec": {
+          "recall": 0.3333333333333333,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": 1.0,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.5384615384615384,
+          "support": 13
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.6666666666666666,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "nv": {
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.34146341463414637,
+        0.6341463414634146
+      ],
+      "macro_f1_ci95": [
+        0.23102694156841622,
+        0.5909746642246642
+      ]
+    },
+    "ear": {
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": null,
+          "support": 0
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.3333333333333333,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "nv": {
+          "recall": null,
+          "support": 0
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=3 < 30; accuracy CI skipped"
+    },
+    "face": {
+      "n": 73,
+      "accuracy": 0.4657534246575342,
+      "macro_f1": 0.4116409833310781,
+      "recall": {
+        "akiec": {
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "bcc": {
+          "recall": 0.36363636363636365,
+          "support": 11
+        },
+        "bkl": {
+          "recall": 0.4230769230769231,
+          "support": 26
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.09090909090909091,
+          "support": 11
+        },
+        "nv": {
+          "recall": 0.3333333333333333,
+          "support": 9
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.3561643835616438,
+        0.5753424657534246
+      ],
+      "macro_f1_ci95": [
+        0.26483757547257664,
+        0.5136925376211089
+      ]
+    },
+    "foot": {
+      "n": 31,
+      "accuracy": 0.8064516129032258,
+      "macro_f1": 0.15432098765432098,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": null,
+          "support": 0
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "nv": {
+          "recall": 0.8620689655172413,
+          "support": 29
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": [
+        0.6774193548387096,
+        0.9354838709677419
+      ],
+      "macro_f1_ci95": [
+        0.14492753623188406,
+        0.46574371712448737
+      ]
+    },
+    "genital": {
+      "n": 7,
+      "accuracy": 0.8571428571428571,
+      "macro_f1": 0.46153846153846156,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": null,
+          "support": 0
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": null,
+          "support": 0
+        },
+        "nv": {
+          "recall": 0.8571428571428571,
+          "support": 7
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=7 < 30; accuracy CI skipped"
+    },
+    "hand": {
+      "n": 10,
+      "accuracy": 0.5,
+      "macro_f1": 0.17532467532467533,
+      "recall": {
+        "akiec": {
+          "recall": 0.5,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": null,
+          "support": 0
+        },
+        "nv": {
+          "recall": 0.6666666666666666,
+          "support": 6
+        },
+        "vasc": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=10 < 30; accuracy CI skipped"
+    },
+    "lower extremity": {
+      "n": 244,
+      "accuracy": 0.7459016393442623,
+      "macro_f1": 0.4939175972177638,
+      "recall": {
+        "akiec": {
+          "recall": 0.75,
+          "support": 8
+        },
+        "bcc": {
+          "recall": 0.6,
+          "support": 5
+        },
+        "bkl": {
+          "recall": 0.5,
+          "support": 16
+        },
+        "df": {
+          "recall": 0.5,
+          "support": 8
+        },
+        "mel": {
+          "recall": 0.36363636363636365,
+          "support": 22
+        },
+        "nv": {
+          "recall": 0.8342541436464088,
+          "support": 181
+        },
+        "vasc": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.6926229508196722,
+        0.7991803278688525
+      ],
+      "macro_f1_ci95": [
+        0.3674354745980733,
+        0.5873127401041475
+      ]
+    },
+    "neck": {
+      "n": 23,
+      "accuracy": 0.43478260869565216,
+      "macro_f1": 0.3148148148148148,
+      "recall": {
+        "akiec": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": 1.0,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.0,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "nv": {
+          "recall": 0.38461538461538464,
+          "support": 13
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=23 < 30; accuracy CI skipped"
+    },
+    "scalp": {
+      "n": 10,
+      "accuracy": 0.5,
+      "macro_f1": 0.4047619047619047,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": 0.5,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "nv": {
+          "recall": 0.0,
+          "support": 2,
+          "ci95": null,
+          "note": "support 2 < 5; CI skipped"
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": null,
+      "macro_f1_ci95": null,
+      "ci_note": "n=10 < 30; accuracy CI skipped"
+    },
+    "trunk": {
+      "n": 192,
+      "accuracy": 0.8697916666666666,
+      "macro_f1": 0.38642915172788034,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.5454545454545454,
+          "support": 11
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": 0.8,
+          "support": 5
+        },
+        "nv": {
+          "recall": 0.8953488372093024,
+          "support": 172
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.8177083333333334,
+        0.9114583333333334
+      ],
+      "macro_f1_ci95": [
+        0.28404907473227625,
+        0.48830158843868776
+      ]
+    },
+    "unknown": {
+      "n": 32,
+      "accuracy": 0.40625,
+      "macro_f1": 0.0984848484848485,
+      "recall": {
+        "akiec": {
+          "recall": null,
+          "support": 0
+        },
+        "bcc": {
+          "recall": null,
+          "support": 0
+        },
+        "bkl": {
+          "recall": 0.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        },
+        "df": {
+          "recall": null,
+          "support": 0
+        },
+        "mel": {
+          "recall": null,
+          "support": 0
+        },
+        "nv": {
+          "recall": 0.41935483870967744,
+          "support": 31
+        },
+        "vasc": {
+          "recall": null,
+          "support": 0
+        }
+      },
+      "accuracy_ci95": [
+        0.25,
+        0.59375
+      ],
+      "macro_f1_ci95": [
+        0.06837606837606837,
+        0.17391304347826086
+      ]
+    },
+    "upper extremity": {
+      "n": 120,
+      "accuracy": 0.7083333333333334,
+      "macro_f1": 0.5157360509582217,
+      "recall": {
+        "akiec": {
+          "recall": 0.75,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "bcc": {
+          "recall": 0.5,
+          "support": 4,
+          "ci95": null,
+          "note": "support 4 < 5; CI skipped"
+        },
+        "bkl": {
+          "recall": 0.7777777777777778,
+          "support": 9
+        },
+        "df": {
+          "recall": 0.3333333333333333,
+          "support": 3,
+          "ci95": null,
+          "note": "support 3 < 5; CI skipped"
+        },
+        "mel": {
+          "recall": 0.5,
+          "support": 14
+        },
+        "nv": {
+          "recall": 0.7529411764705882,
+          "support": 85
+        },
+        "vasc": {
+          "recall": 1.0,
+          "support": 1,
+          "ci95": null,
+          "note": "support 1 < 5; CI skipped"
+        }
+      },
+      "accuracy_ci95": [
+        0.625,
+        0.7916666666666666
+      ],
+      "macro_f1_ci95": [
+        0.33610526235058313,
+        0.6359422543499622
+      ]
+    }
+  },
+  "full_frame_luminance": {
+    "edges": [
+      0.5786054730415344,
+      0.6447915633519491
+    ],
+    "bins": {
+      "dark": {
+        "n": 374,
+        "accuracy": 0.713903743315508,
+        "accuracy_ci95": [
+          0.6684491978609626,
+          0.7593582887700535
+        ]
+      },
+      "medium": {
+        "n": 373,
+        "accuracy": 0.7158176943699732,
+        "accuracy_ci95": [
+          0.6702412868632708,
+          0.7640750670241286
+        ]
+      },
+      "light": {
+        "n": 374,
+        "accuracy": 0.679144385026738,
+        "accuracy_ci95": [
+          0.6310160427807486,
+          0.7245989304812834
+        ]
+      },
+      "gap": 0.036673309343235205
+    },
+    "frozen_readme_gap": 0.036673309343235205
+  },
+  "skin_ring_luminance": {
+    "ring_fraction": 0.12,
+    "edges": [
+      0.6130060354868571,
+      0.6812657117843628
+    ],
+    "bins": {
+      "dark": {
+        "n": 374,
+        "accuracy": 0.6390374331550802,
+        "accuracy_ci95": [
+          0.5935828877005348,
+          0.6898395721925134
+        ]
+      },
+      "medium": {
+        "n": 373,
+        "accuracy": 0.7238605898123325,
+        "accuracy_ci95": [
+          0.67828418230563,
+          0.7667560321715817
+        ]
+      },
+      "light": {
+        "n": 374,
+        "accuracy": 0.7459893048128342,
+        "accuracy_ci95": [
+          0.7005347593582888,
+          0.7887700534759359
+        ]
+      },
+      "gap": 0.106951871657754
+    }
+  },
+  "fairlearn_sex": {
+    "by_sex_accuracy": {
+      "female": 0.7345309381237525,
+      "male": 0.6769983686786297,
+      "unknown": 0.7142857142857143
+    },
+    "overall_accuracy": 0.7029438001784122,
+    "min_group_accuracy": 0.6769983686786297,
+    "note": "fairlearn MetricFrame on sex. Accuracy only; no new fairness definition."
+  },
+  "n_boot": 2000
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAM10000 7-class learning demo</title>
+  <meta name="description" content="7-class HAM10000 dermoscopy learning demo. ResNet50 transfer learning with calibration, brightness-gap, and class-imbalance audits. Not a clinical tool.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js"></script>
+  <script src="preprocess.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>HAM10000 7-class learning demo</h1>
+      <p class="subtitle">This is a 7-class HAM10000 dermoscopy learning demo.</p>
+      <p>Upload a dermoscopy image, or click one of the 7 HAM10000 examples, to see the
+        ResNet50 prediction with <strong>temperature-scaled (calibrated) probabilities</strong>.
+        Each example is labeled with its true class in words. After a run, the page shows the
+        expected class next to the predicted class.
+        The model runs entirely in your browser with ONNX Runtime Web; images never leave your device.
+        The audit tabs show the calibration, brightness-gap, and class-imbalance evaluations.</p>
+      <div class="disclaimer" role="note">
+        <strong>Read this first.</strong> This is a learning and engineering demo, <strong>not a clinical tool</strong>.
+        The Kramer name refers to the Kramer dermal zones for neonatal jaundice (Kramer 1969).
+        This page does not score jaundice photos. The model predicts one of 7 HAM10000
+        lesion types on adult dermoscopy, and it says nothing about real neonatal jaundice or neonatal skin tone.
+      </div>
+      <p class="source">Source code, notebooks, and full results:
+        <a href="https://github.com/yjkong04/neonatal-ml-learning" target="_blank" rel="noopener">github.com/yjkong04/neonatal-ml-learning</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Demo sections">
+      <button class="tab active" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live Classifier</button>
+      <button class="tab" role="tab" id="tab-calibration" aria-controls="panel-calibration" aria-selected="false">Calibration Audit (0.088 ECE)</button>
+      <button class="tab" role="tab" id="tab-fairness" aria-controls="panel-fairness" aria-selected="false">Brightness tertiles (not skin tone)</button>
+      <button class="tab" role="tab" id="tab-imbalance" aria-controls="panel-imbalance" aria-selected="false">Class weighting and rare-class recall</button>
+    </nav>
+
+    <!-- Tab 1 -->
+    <section class="panel active" role="tabpanel" id="panel-live" aria-labelledby="tab-live">
+      <p class="note">The model is a ResNet50 (ImageNet-pretrained backbone, frozen) with a fine-tuned 7-class head,
+        trained with <strong>class-weighted cross-entropy</strong> (Run 2). Probabilities are calibrated with
+        temperature scaling: <code>softmax(logits / T)</code>, with <strong>T = 0.8320</strong> fitted on the
+        validation set. Because T &lt; 1, the calibrated confidences are slightly sharper than the raw softmax.</p>
+
+      <div id="model-status" class="status loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="model-status-text">Loading model (about 94 MB, first visit only)…</span>
+        <progress id="model-progress" max="100" value="0"></progress>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a dermoscopy image">
+            <input type="file" id="file-input" accept="image/*" hidden>
+            <div id="preview-empty">
+              <p><strong>Drop an image here</strong> or click to upload</p>
+              <p class="muted">JPG or PNG</p>
+            </div>
+            <img id="preview" alt="Selected dermoscopy image" hidden>
+          </div>
+
+          <h3 class="examples-title">HAM10000 examples (one per lesion class)</h3>
+          <div id="examples" class="examples"></div>
+        </div>
+
+        <div class="card">
+          <div id="result-empty" class="muted">Predictions will appear here.</div>
+          <div id="result" hidden>
+            <p class="prediction">Predicted: <strong id="pred-class"></strong></p>
+            <p class="prediction" id="expected-row" hidden>Expected: <strong id="expected-class"></strong>
+              <span id="match-label"></span></p>
+            <p class="conf">Calibrated confidence (T = 0.8320): <strong id="pred-cal"></strong><br>
+              Raw confidence (T = 1.00): <strong id="pred-raw"></strong></p>
+
+            <div class="toggle" role="group" aria-label="Probability type">
+              <button id="btn-cal" class="toggle-btn active" aria-pressed="true">Calibrated (T = 0.8320)</button>
+              <button id="btn-raw" class="toggle-btn" aria-pressed="false">Raw softmax (T = 1.00)</button>
+            </div>
+            <div id="bars" class="bars" aria-live="polite"></div>
+            <p class="muted small">Temperature scaling changes the confidence, not the predicted class.
+              Labels are HAM10000 lesion types, not Kramer zones.</p>
+          </div>
+          <div id="result-error" class="error" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2 -->
+    <section class="panel" role="tabpanel" id="panel-calibration" aria-labelledby="tab-calibration" hidden>
+      <h2>Calibration audit</h2>
+      <p><strong>What was measured.</strong> Expected Calibration Error (ECE, 10 bins) compares the model's stated
+        confidence with its actual accuracy on the held-out test set. Before any recalibration, the test-set ECE was
+        <strong>0.0883</strong>: the model is <strong>underconfident</strong>, meaning its stated confidence tends to be
+        lower than its actual accuracy.</p>
+      <p><strong>Temperature scaling.</strong> A single scalar <strong>T = 0.8320</strong> was fitted on the validation
+        set by minimizing negative log-likelihood. T &lt; 1 sharpens an underconfident model. Applied to the test set, it
+        lowered ECE from <strong>0.0883</strong> to <strong>0.0560</strong> (36.6% lower) and raised mean confidence from
+        0.6204 to 0.6691, while test accuracy stayed identical at 0.7029. This demo applies that T at inference.</p>
+      <p><strong>Why underconfident?</strong> Class weighting spreads probability mass across classes, which lowers the
+        top-class confidence without changing the argmax.</p>
+      <div class="grid-2 plots">
+        <figure><img class="audit-img" src="assets/calibration_reliability.png" alt="Reliability diagram, ECE = 0.0883" loading="lazy"><figcaption>Reliability diagram before scaling (ECE = 0.0883)</figcaption></figure>
+        <figure><img class="audit-img" src="assets/calibration_temperature_scaling.png" alt="Temperature scaling: before vs after" loading="lazy"><figcaption>Temperature scaling: before vs after</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Tab 3 -->
+    <section class="panel" role="tabpanel" id="panel-fairness" aria-labelledby="tab-fairness" hidden>
+      <h2>Brightness tertiles, not a skin-tone audit</h2>
+      <p>HAM10000 has no Fitzpatrick skin-tone labels, so the audit bins test images into <strong>brightness tertiles</strong>
+        (dark / medium / light) using mean luminance, as a proxy for skin tone.</p>
+      <table>
+        <thead><tr><th>Brightness bin</th><th>Run 2 test accuracy</th><th>n</th></tr></thead>
+        <tbody>
+          <tr><td>dark</td><td>0.714</td><td>374</td></tr>
+          <tr><td>medium</td><td>0.716</td><td>373</td></tr>
+          <tr><td>light</td><td>0.679</td><td>374</td></tr>
+        </tbody>
+      </table>
+      <p>The gap between the best bin (medium) and the worst bin (light) is <strong>0.037</strong>, about
+        <strong>3.7 percentage points</strong>.</p>
+      <p><strong>Caveat.</strong> In HAM10000, brightness mostly tracks <strong>lesion color</strong>, not patient skin tone.
+        This demonstrates the audit technique; it is not a finding about skin-tone bias. A real audit would need
+        Fitzpatrick-labeled neonatal data.</p>
+      <p><strong>Lighting robustness (Run 3).</strong> A third run added aggressive lighting augmentation. The brightness-bin
+        accuracy gap was <strong>0.037</strong> for Run 2 and <strong>0.118</strong> for Run 3, and overall test accuracy went
+        from 0.7029 to 0.6566, so the stronger augmentation did <strong>not</strong> shrink the gap on this proxy.</p>
+      <div class="grid-2 plots">
+        <figure><img class="audit-img" src="assets/fairness_recall_by_tone.png" alt="Per-class recall by brightness tertile" loading="lazy"><figcaption>Per-class recall by brightness tertile</figcaption></figure>
+        <figure><img class="audit-img" src="assets/lighting_robustness_comparison.png" alt="Lighting robustness: Run 2 vs Run 3" loading="lazy"><figcaption>Lighting robustness: Run 2 vs Run 3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Tab 4 -->
+    <section class="panel" role="tabpanel" id="panel-imbalance" aria-labelledby="tab-imbalance" hidden>
+      <h2>Class weighting and rare-class recall</h2>
+      <p>HAM10000 is severely imbalanced: melanocytic nevus (<code>nv</code>) is about 72% of the training data and dermatofibroma (<code>df</code>) is under 2%.
+        Two runs used the same architecture, data, and learning rate and differed only in the loss.</p>
+      <table>
+        <thead><tr><th>Metric (validation)</th><th>Run 1: no weighting</th><th>Run 2: class-weighted</th></tr></thead>
+        <tbody>
+          <tr><td>Val accuracy</td><td>0.8009</td><td>0.6938</td></tr>
+          <tr><td>Macro-avg F1</td><td>0.47</td><td>0.46</td></tr>
+          <tr><td>dermatofibroma (<code>df</code>) recall</td><td>0.18</td><td>0.64</td></tr>
+          <tr><td>vascular lesion (<code>vasc</code>) recall</td><td>0.20</td><td>0.47</td></tr>
+          <tr><td>melanoma (<code>mel</code>) recall</td><td>0.22</td><td>0.47</td></tr>
+          <tr><td>melanocytic nevus (<code>nv</code>) recall</td><td>0.95</td><td>0.75</td></tr>
+        </tbody>
+      </table>
+      <p>Run 1 scores higher raw accuracy mostly by predicting melanocytic nevus for everything. Class weighting lowers accuracy
+        and raises minority-class recall. These validation rows are the notebook 02 saved reports. Older copy quoted Run 1 val accuracy 0.7964 and <code>vasc</code> recall 0.07; those figures do not match that report. Run 2 is the model served in this demo.</p>
+      <p><strong>Held-out test set (Run 2):</strong> accuracy <strong>70.29%</strong> (0.7029), macro-F1 <strong>0.473</strong>
+        (computed from the test confusion matrix below).</p>
+      <table>
+        <thead><tr><th>Class</th><th>Test recall</th><th>Precision</th><th>Support</th></tr></thead>
+        <tbody>
+          <tr><td>melanocytic nevus (<code>nv</code>)</td><td>0.758</td><td>0.982</td><td>811</td></tr>
+          <tr><td>melanoma (<code>mel</code>)</td><td>0.457</td><td>0.328</td><td>92</td></tr>
+          <tr><td>basal cell carcinoma (<code>bcc</code>)</td><td>0.612</td><td>0.423</td><td>49</td></tr>
+          <tr><td>benign keratosis (<code>bkl</code>)</td><td>0.532</td><td>0.483</td><td>109</td></tr>
+          <tr><td>actinic keratoses (<code>akiec</code>)</td><td>0.771</td><td>0.284</td><td>35</td></tr>
+          <tr><td>vascular lesion (<code>vasc</code>)</td><td>0.786</td><td>0.355</td><td>14</td></tr>
+          <tr><td>dermatofibroma (<code>df</code>)</td><td>0.455</td><td>0.100</td><td>11</td></tr>
+        </tbody>
+      </table>
+      <p>Rare classes have tiny support (dermatofibroma 11, vascular lesion 14), so their per-class numbers move a lot with a few errors. <code>df</code> recall 0.455 has a wide bootstrap interval.</p>
+      <div class="grid-2 plots">
+        <figure><img class="audit-img" src="assets/comparison.png" alt="Run 1 vs Run 2 training curves" loading="lazy"><figcaption>Run 1 vs Run 2 training curves</figcaption></figure>
+        <figure><img class="audit-img" src="assets/test_confusion_matrix.png" alt="Test confusion matrix (Run 2)" loading="lazy"><figcaption>Test confusion matrix (Run 2)</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Engineering demo only. Not for clinical use. Code and notebooks:
+    <a href="https://github.com/yjkong04/neonatal-ml-learning" target="_blank" rel="noopener">https://github.com/yjkong04/neonatal-ml-learning</a> · License: MIT
+  </footer>
+</body>
+</html>

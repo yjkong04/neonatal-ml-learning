@@ -144,6 +144,22 @@ CLAHE on the clean images drops accuracy to 0.5789. Brightness TTA (0.7 / 1.0 / 
 
 ---
 
+### Metadata tables and brightness proxies (not Fitzpatrick)
+
+HAM10000 ships `age`, `sex`, and `localization`. It does not ship Fitzpatrick labels. This is not a neonatal audit. Rebuild with `python3 src/eval_fairness.py --metadata /path/to/HAM10000_metadata.csv`. Full tables: [`results/run2_fairness_metadata.json`](results/run2_fairness_metadata.json) and [notebooks/06-fairness-metadata.ipynb](notebooks/06-fairness-metadata.ipynb). Missing values are counted: age 9, sex 7, localization 32 on the 1121 test images.
+
+| group | n | accuracy | 95% CI |
+|---|---|---|---|
+| female | 501 | 0.735 | 0.699–0.774 |
+| male | 613 | 0.677 | 0.639–0.716 |
+| age <40 | 192 | 0.672 | 0.604–0.734 |
+| age 40–60 | 639 | 0.772 | 0.737–0.804 |
+| age >60 | 281 | 0.566 | 0.505–0.623 |
+| localization face | 73 | 0.466 | 0.363–0.575 |
+| localization trunk | 192 | 0.870 | 0.823–0.917 |
+
+The >60 band and the face slice are weaker than the headline accuracy. Face `nv` support is 9, so that row is a site mix, not a skin-tone result.
+
 ### Skin-tone fairness (brightness proxy — see caveats)
 
 | brightness bin | accuracy | mean confidence | n |
@@ -153,6 +169,8 @@ CLAHE on the clean images drops accuracy to 0.5789. Brightness TTA (0.7 / 1.0 / 
 | light | 0.679 | 0.615 | 374 |
 
 3.7pp gap between best (medium) and worst (light) bins. Counterintuitive on the surface, but in HAM10000 brightness mostly tracks **lesion color** (high-contrast lesions against pale skin tend to fall in the "light" bin), not patient skin tone. So this is the technique demo, not a finding: the analysis pipeline works, the proxy is too weak to draw conclusions about real skin-tone bias. A real audit needs Fitzpatrick-labeled neonatal data.
+
+A second measurement uses mean luminance on the outer 12% of the frame (a skin-ring proxy). Dark 0.639, medium 0.724, light 0.746, gap **0.107**. The dark ring is now the weakest bin. Dermoscopy crops can still exclude most surrounding skin, so this is also not a Fitzpatrick result.
 
 ![Per-tone recall](results/fairness_recall_by_tone.png)
 
@@ -180,7 +198,9 @@ kramer-classifier/
 │   ├── 02-baseline-resnet.ipynb    done (Run 1 + Run 2)
 │   ├── 03-skin-tone-fairness.ipynb done (test eval + calibration + fairness)
 │   ├── 04-lighting-robustness.ipynb Run 3 training + brightness-bin comparison
-│   └── 05-temperature-scaling.ipynb post-hoc calibration, learns scalar T on val set
+│   ├── 05-temperature-scaling.ipynb post-hoc calibration, learns scalar T on val set
+│   └── 06-fairness-metadata.ipynb   age, sex, localization, and skin-ring luminance
+├── space/                          repo copy of the Space front-end
 ├── src/
 │   ├── prepare_data.py             stratified split
 │   ├── data.py                     dataloaders + augmentation
@@ -191,7 +211,14 @@ kramer-classifier/
 │   ├── eval_intervals.py           bootstrap CIs and dx_type slices
 │   ├── score_cache.py              cache val/test logits for later audits
 │   ├── eval_calibration.py         calibration split, Brier, classwise ECE
-│   └── eval_lighting.py            paired lighting, CLAHE, and TTA
+│   ├── eval_lighting.py            paired lighting, CLAHE, and TTA
+│   ├── eval_fairness.py            metadata tables and skin-ring luminance
+│   ├── train_macro_f1.py           class-weighted trainer, select by val macro-F1
+│   ├── run_ablation.py             one backbone ablation; frozen Run 2 stays baseline
+│   ├── export_onnx.py              FP32 ONNX export from the hashed .pt
+│   ├── eval_onnx_parity.py         PyTorch vs ONNX parity
+│   ├── quantize_int8.py            dynamic INT8 size, latency, accuracy, ECE
+│   └── check_preprocess.py         torchvision vs Space preprocess.js
 └── results/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
@@ -202,6 +229,9 @@ kramer-classifier/
     ├── calibration_classwise_reliability.png
     ├── run2_lighting_paired.json    (same-photo lighting shifts)
     ├── lighting_paired_drop.png
+    ├── run2_fairness_metadata.json  (age, sex, localization, skin-ring)
+    ├── run2_preprocess_parity.json  (torchvision vs preprocess.js)
+    ├── run2_onnx_parity.json        (blocked until the hashed .pt is present)
     ├── v2/best_model.pt             (gitignored Run 2 checkpoint)
     ├── v3/best_model.pt             (Run 3 checkpoint, after running notebook 04)
     ├── comparison.png

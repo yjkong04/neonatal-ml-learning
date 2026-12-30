@@ -1,0 +1,6 @@
+{
+  "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "status": "blocked",
+  "reason": "Hashed best_model.pt is unpublished and absent from this checkout, so PyTorch vs ONNX parity cannot be measured. Space ONNX scoring still rebuilds the frozen test metrics via eval_run2.py."
+}
