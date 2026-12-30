@@ -4,6 +4,8 @@ The main project in this repo is a transfer-learning classifier for the HAM10000
 
 I do applied ML on clinical signals at a healthtech company. Everything committed here uses public datasets (PhysioNet, ISIC, Kaggle) or synthetic data. No employer data, code, or documents are included.
 
+**Live interactive demo:** [Hugging Face Space — neonatal jaundice severity classifier](https://huggingface.co/spaces/yjkong04/neonatal-jaundice-severity-classifier) (browser ONNX inference; images stay on-device).
+
 ## Results
 
 Held-out test accuracy is **70.3%** (0.7029, macro-F1 **0.473**) with a class-weighted ResNet50. These numbers are frozen in [`projects/kramer-classifier/results/run2_metrics.json`](projects/kramer-classifier/results/run2_metrics.json) against `results/v2/best_model.pt` SHA-256 `c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9`. The older 0.7244 / 0.0833 and 0.7136 / 0.0690 snapshots are retired. An unweighted run scored higher validation accuracy (0.796) by mostly predicting the dominant class (`nv`, about 72% of training data). Class weighting lowered validation accuracy to 0.694 and raised minority-class recall (`df` 0.18 to 0.64, `vasc` 0.07 to 0.47 on the Run 2 validation report).
