@@ -1,0 +1,20 @@
+{
+  "train_loss": [
+    1.4262035823449857
+  ],
+  "val_loss": [
+    1.3317947830472674
+  ],
+  "val_acc": [
+    0.5883928571428572
+  ],
+  "val_macro_f1": [
+    0.4309554690436747
+  ],
+  "selection_metric": "val_macro_f1",
+  "best_epoch_by_macro_f1": 1,
+  "best_epoch_by_val_acc": 1,
+  "best_val_macro_f1": 0.4309554690436747,
+  "best_val_acc": 0.5883928571428572,
+  "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/last_block_resnet50_macro_f1_e1.pt"
+}
