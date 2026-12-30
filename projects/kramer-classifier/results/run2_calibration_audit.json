@@ -1,0 +1,310 @@
+{
+  "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "published_t": 0.8320481732135729,
+  "published_t_fit": "full validation set, also used for checkpoint selection",
+  "audit_t": 0.8697851841013587,
+  "audit_t_fit": "calibration half of validation, stratified, seed 42",
+  "n_val": 1120,
+  "n_selection_half": 560,
+  "n_calibration_half": 560,
+  "refit_t_on_full_val": 0.8319770362207664,
+  "test_with_audit_t": {
+    "n": 1121,
+    "accuracy": 0.7029438001784122,
+    "ece_raw": 0.08829169279756979,
+    "ece_after_t": 0.06292768454147597,
+    "brier_raw": 0.41050344288921925,
+    "brier_after_t": 0.4028194797030913,
+    "classwise_ece_raw": {
+      "akiec": {
+        "ece": 0.05539314156393193,
+        "support": 35,
+        "mean_prob": 0.08648473769426346,
+        "prevalence": 0.031222123104371096
+      },
+      "bcc": {
+        "ece": 0.0389910859822642,
+        "support": 49,
+        "mean_prob": 0.07483767718076706,
+        "prevalence": 0.043710972346119537
+      },
+      "bkl": {
+        "ece": 0.029466706026514976,
+        "support": 109,
+        "mean_prob": 0.11476550251245499,
+        "prevalence": 0.09723461195361284
+      },
+      "df": {
+        "ece": 0.08902804343483471,
+        "support": 11,
+        "mean_prob": 0.09884071350097656,
+        "prevalence": 0.009812667261373774
+      },
+      "mel": {
+        "ece": 0.03562482088358937,
+        "support": 92,
+        "mean_prob": 0.11769440025091171,
+        "prevalence": 0.08206958073148975
+      },
+      "nv": {
+        "ece": 0.2586171114509867,
+        "support": 811,
+        "mean_prob": 0.46484407782554626,
+        "prevalence": 0.7234611953612846
+      },
+      "vasc": {
+        "ece": 0.030776795478376504,
+        "support": 14,
+        "mean_prob": 0.04253288358449936,
+        "prevalence": 0.012488849241748439
+      }
+    },
+    "classwise_ece_after_t": {
+      "akiec": {
+        "ece": 0.0536327890380486,
+        "support": 35,
+        "mean_prob": 0.08485491573810577,
+        "prevalence": 0.031222123104371096
+      },
+      "bcc": {
+        "ece": 0.03619031827434911,
+        "support": 49,
+        "mean_prob": 0.07239483296871185,
+        "prevalence": 0.043710972346119537
+      },
+      "bkl": {
+        "ece": 0.026276957858470163,
+        "support": 109,
+        "mean_prob": 0.11270171403884888,
+        "prevalence": 0.09723461195361284
+      },
+      "df": {
+        "ece": 0.08228695642512149,
+        "support": 11,
+        "mean_prob": 0.0920996144413948,
+        "prevalence": 0.009812667261373774
+      },
+      "mel": {
+        "ece": 0.03581722796521583,
+        "support": 92,
+        "mean_prob": 0.11652643233537674,
+        "prevalence": 0.08206958073148975
+      },
+      "nv": {
+        "ece": 0.24063700786812514,
+        "support": 811,
+        "mean_prob": 0.4828241765499115,
+        "prevalence": 0.7234611953612846
+      },
+      "vasc": {
+        "ece": 0.026817183208840432,
+        "support": 14,
+        "mean_prob": 0.03859831020236015,
+        "prevalence": 0.012488849241748439
+      }
+    },
+    "mean_confidence_raw": 0.6203644275665283,
+    "mean_confidence_after_t": 0.6577575206756592,
+    "argmax_unchanged": true
+  },
+  "test_with_published_t": {
+    "n": 1121,
+    "accuracy": 0.7029438001784122,
+    "ece_raw": 0.08829169279756979,
+    "ece_after_t": 0.05603519113971972,
+    "brier_raw": 0.41050344288921925,
+    "brier_after_t": 0.40130558395559257,
+    "classwise_ece_raw": {
+      "akiec": {
+        "ece": 0.05539314156393193,
+        "support": 35,
+        "mean_prob": 0.08648473769426346,
+        "prevalence": 0.031222123104371096
+      },
+      "bcc": {
+        "ece": 0.0389910859822642,
+        "support": 49,
+        "mean_prob": 0.07483767718076706,
+        "prevalence": 0.043710972346119537
+      },
+      "bkl": {
+        "ece": 0.029466706026514976,
+        "support": 109,
+        "mean_prob": 0.11476550251245499,
+        "prevalence": 0.09723461195361284
+      },
+      "df": {
+        "ece": 0.08902804343483471,
+        "support": 11,
+        "mean_prob": 0.09884071350097656,
+        "prevalence": 0.009812667261373774
+      },
+      "mel": {
+        "ece": 0.03562482088358937,
+        "support": 92,
+        "mean_prob": 0.11769440025091171,
+        "prevalence": 0.08206958073148975
+      },
+      "nv": {
+        "ece": 0.2586171114509867,
+        "support": 811,
+        "mean_prob": 0.46484407782554626,
+        "prevalence": 0.7234611953612846
+      },
+      "vasc": {
+        "ece": 0.030776795478376504,
+        "support": 14,
+        "mean_prob": 0.04253288358449936,
+        "prevalence": 0.012488849241748439
+      }
+    },
+    "classwise_ece_after_t": {
+      "akiec": {
+        "ece": 0.05321899169422919,
+        "support": 35,
+        "mean_prob": 0.08444111049175262,
+        "prevalence": 0.031222123104371096
+      },
+      "bcc": {
+        "ece": 0.032448132026418844,
+        "support": 49,
+        "mean_prob": 0.07170276343822479,
+        "prevalence": 0.043710972346119537
+      },
+      "bkl": {
+        "ece": 0.02697778958079541,
+        "support": 109,
+        "mean_prob": 0.11213550716638565,
+        "prevalence": 0.09723461195361284
+      },
+      "df": {
+        "ece": 0.08056610263053271,
+        "support": 11,
+        "mean_prob": 0.09002773463726044,
+        "prevalence": 0.009812667261373774
+      },
+      "mel": {
+        "ece": 0.03445252885811038,
+        "support": 92,
+        "mean_prob": 0.11623609066009521,
+        "prevalence": 0.08206958073148975
+      },
+      "nv": {
+        "ece": 0.2355216896023525,
+        "support": 811,
+        "mean_prob": 0.4879394769668579,
+        "prevalence": 0.7234611953612846
+      },
+      "vasc": {
+        "ece": 0.02563079511023972,
+        "support": 14,
+        "mean_prob": 0.03751729801297188,
+        "prevalence": 0.012488849241748439
+      }
+    },
+    "mean_confidence_raw": 0.6203644275665283,
+    "mean_confidence_after_t": 0.6692011952400208,
+    "argmax_unchanged": true
+  },
+  "histo_with_audit_t": {
+    "n": 462,
+    "accuracy": 0.4393939393939394,
+    "ece_raw": 0.06189206242561339,
+    "ece_after_t": 0.08623151481151581,
+    "brier_raw": 0.6927376378960257,
+    "brier_after_t": 0.6973924800616977,
+    "classwise_ece_raw": {
+      "akiec": {
+        "ece": 0.09017564427284966,
+        "support": 35,
+        "mean_prob": 0.1656164973974228,
+        "prevalence": 0.07575757575757576
+      },
+      "bcc": {
+        "ece": 0.058891316972576185,
+        "support": 49,
+        "mean_prob": 0.14031648635864258,
+        "prevalence": 0.10606060606060606
+      },
+      "bkl": {
+        "ece": 0.031934554918439356,
+        "support": 73,
+        "mean_prob": 0.18716756999492645,
+        "prevalence": 0.15800865800865802
+      },
+      "df": {
+        "ece": 0.08829300969968111,
+        "support": 6,
+        "mean_prob": 0.10128001123666763,
+        "prevalence": 0.012987012987012988
+      },
+      "mel": {
+        "ece": 0.041702340635192854,
+        "support": 92,
+        "mean_prob": 0.21202051639556885,
+        "prevalence": 0.19913419913419914
+      },
+      "nv": {
+        "ece": 0.28268097739392556,
+        "support": 201,
+        "mean_prob": 0.1523839682340622,
+        "prevalence": 0.43506493506493504
+      },
+      "vasc": {
+        "ece": 0.028781825928541612,
+        "support": 6,
+        "mean_prob": 0.0412149652838707,
+        "prevalence": 0.012987012987012988
+      }
+    },
+    "classwise_ece_after_t": {
+      "akiec": {
+        "ece": 0.09201601266989977,
+        "support": 35,
+        "mean_prob": 0.16777358949184418,
+        "prevalence": 0.07575757575757576
+      },
+      "bcc": {
+        "ece": 0.05200864086774263,
+        "support": 49,
+        "mean_prob": 0.1398555189371109,
+        "prevalence": 0.10606060606060606
+      },
+      "bkl": {
+        "ece": 0.03473971969573012,
+        "support": 73,
+        "mean_prob": 0.18829898536205292,
+        "prevalence": 0.15800865800865802
+      },
+      "df": {
+        "ece": 0.08288817689854862,
+        "support": 6,
+        "mean_prob": 0.09587518870830536,
+        "prevalence": 0.012987012987012988
+      },
+      "mel": {
+        "ece": 0.06270102289751237,
+        "support": 92,
+        "mean_prob": 0.2164081484079361,
+        "prevalence": 0.19913419913419914
+      },
+      "nv": {
+        "ece": 0.2832768504786027,
+        "support": 201,
+        "mean_prob": 0.1529351770877838,
+        "prevalence": 0.43506493506493504
+      },
+      "vasc": {
+        "ece": 0.027381963346524412,
+        "support": 6,
+        "mean_prob": 0.03885338082909584,
+        "prevalence": 0.012987012987012988
+      }
+    },
+    "mean_confidence_raw": 0.46680623292922974,
+    "mean_confidence_after_t": 0.5060325264930725,
+    "argmax_unchanged": true
+  },
+  "notes": "Published T 0.8320 remains the frozen calibration lesson. This audit fits a second T on a val half that was not the only selection set. Temperature scaling does not change argmax. Classwise ECE can stay poor after top-1 ECE falls."
+}

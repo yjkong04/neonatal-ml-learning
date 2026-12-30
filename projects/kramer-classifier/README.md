@@ -98,11 +98,15 @@ The non-`histo` slice is mostly `nv` (610 / 659), which is why its accuracy is h
 
 ECE (10 bins) **= 0.0883**. Mean confidence 0.6204, mean accuracy 0.7029 — the model is **underconfident** on average. Temperature scaling on the val set learned `T` = 0.8320 and lowered test ECE to 0.0560. The class weighting that raised minority-class recall also spread probability mass across classes, lowering the max-softmax confidence per prediction without changing the argmax.
 
+That published `T` was fit on the same val set used to pick the checkpoint. A later audit splits val in half (seed 42, n=560 / 560) and fits `T` on the calibration half only: `T` = 0.8698, test ECE 0.0883 → 0.0629, Brier 0.411 → 0.403. Accuracy stays 0.7029. One-vs-rest `nv` ECE stays high (0.259 → 0.241). On the `histo` test slice, top-1 ECE moves the wrong way (0.062 → 0.086). Details: [`results/run2_calibration_audit.json`](results/run2_calibration_audit.json). Temperature scaling helped the top-1 ECE headline more than the rare-class or histo slices.
+
 ![Reliability diagram](results/calibration_reliability.png)
 
 The committed reliability diagram, test confusion matrix, and temperature-scaling figure were regenerated from the Space ONNX evaluation that matches this frozen checkpoint. The frozen numbers above are the ones in `run2_metrics.json`.
 
 0.088 is large enough that a threshold on the raw softmax would be misleading. Temperature scaling does not change accuracy.
+
+![Per-class reliability](results/calibration_classwise_reliability.png)
 
 ### Lighting robustness — Run 2 vs Run 3
 
@@ -170,13 +174,17 @@ kramer-classifier/
 │   ├── train.py                    training loop
 │   ├── evaluate.py                 metrics, confusion matrix
 │   ├── eval_run2.py                one-command frozen Run 2 eval
-│   └── eval_intervals.py           bootstrap CIs and dx_type slices
+│   ├── eval_intervals.py           bootstrap CIs and dx_type slices
+│   ├── score_cache.py              cache val/test logits for later audits
+│   └── eval_calibration.py         calibration split, Brier, classwise ECE
 └── results/
     ├── v1_training_curves.png
     ├── v1_confusion_matrix.png
     ├── v2_confusion_matrix.png
     ├── run2_metrics.json            (frozen Run 2 snapshot)
     ├── run2_intervals.json          (bootstrap CIs and histo slice)
+    ├── run2_calibration_audit.json  (T on a split not used to pick the checkpoint)
+    ├── calibration_classwise_reliability.png
     ├── v2/best_model.pt             (gitignored Run 2 checkpoint)
     ├── v3/best_model.pt             (Run 3 checkpoint, after running notebook 04)
     ├── comparison.png
