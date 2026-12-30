@@ -141,6 +141,7 @@ def summarize_run(spec: dict, history: dict, checkpoint: Path, preds, labels, n_
     return {
         "id": spec["id"],
         "label": spec["label"],
+        "epochs": spec.get("epochs"),
         "backbone": spec["backbone"],
         "selection_metric": "val_macro_f1",
         "best_epoch_by_macro_f1": history["best_epoch_by_macro_f1"],
@@ -175,6 +176,17 @@ def main() -> int:
     parser.add_argument("--intervals", type=Path, default=ROOT / "results" / "run2_intervals.json")
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--only", choices=[run["id"] for run in RUNS], default=None)
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument(
+        "--epoch-note",
+        default=None,
+        help="Why this epoch count was used. Stored in ablation_table.json.",
+    )
+    parser.add_argument(
+        "--id-suffix",
+        default="",
+        help="Appended to the run id and artifact names, so a shorter budget does not overwrite a finished row.",
+    )
     args = parser.parse_args()
 
     frozen = json.loads(args.metrics.read_text())
@@ -195,6 +207,11 @@ def main() -> int:
     selected = RUNS if args.only is None else [run for run in RUNS if run["id"] == args.only]
 
     for spec in selected:
+        spec = dict(spec)
+        spec["id"] = spec["id"] + args.id_suffix
+        spec["epochs"] = args.epochs
+        if args.id_suffix:
+            spec["label"] = spec["label"] + f" ({args.epochs} epoch{'s' if args.epochs != 1 else ''})"
         print(f"\n=== {spec['label']} ===", flush=True)
         set_seed(SEED)
         model = build_run_model(spec)
@@ -204,7 +221,7 @@ def main() -> int:
             train_loader,
             val_loader,
             class_weights=weights,
-            epochs=EPOCHS,
+            epochs=args.epochs,
             lr=LR,
             save_path=ckpt,
             log_path=args.out_dir / f"{spec['id']}_history.json",
@@ -223,11 +240,11 @@ def main() -> int:
     payload = {
         "baseline_checkpoint_sha256": FROZEN_PT_SHA256,
         "baseline_test_accuracy": frozen["test_accuracy"],
-        "epochs": EPOCHS,
+        "epochs": args.epochs,
         "lr": LR,
         "batch_size": BATCH_SIZE,
         "seed": SEED,
-        "epoch_budget_note": (
+        "epoch_budget_note": args.epoch_note or (
             "Five epochs matches notebook 02. That budget may be short for last-block unfreeze; "
             "the budget was kept fixed rather than trained longer."
         ),
@@ -235,15 +252,24 @@ def main() -> int:
     }
     out_json = args.out_dir / "ablation_table.json"
     # Keep previously finished rows if this invocation trained only one model.
-    if args.only is not None and out_json.exists():
+    if out_json.exists():
         previous = json.loads(out_json.read_text())
         kept = [row for row in previous.get("rows", []) if row["id"] not in {r["id"] for r in rows}]
         payload["rows"] = kept + rows
-        # baseline first
         payload["rows"] = sorted(
             payload["rows"],
             key=lambda row: 0 if row["id"] == "frozen_run2_baseline" else 1,
         )
+        finished = {row["id"] for row in payload["rows"]}
+        incomplete = {
+            key: value
+            for key, value in previous.get("incomplete", {}).items()
+            if key not in finished
+        }
+        if incomplete:
+            payload["incomplete"] = incomplete
+        if previous.get("epochs") != args.epochs and "epochs" in previous:
+            payload["previous_epoch_budget"] = previous.get("epochs")
     out_json.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"Wrote {out_json}", flush=True)
     return 0
