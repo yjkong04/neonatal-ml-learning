@@ -39,6 +39,36 @@ MIN_GROUP_N = 30
 RING_FRACTION = 0.12
 
 
+def _cache_text(cache, key: str) -> str:
+    value = np.asarray(cache[key])
+    if value.shape == ():
+        return str(value.item())
+    return str(value.reshape(-1)[0])
+
+
+def provenance_from_cache(cache) -> tuple[str, str]:
+    """Return the model that produced the cache, not a hardcoded ONNX label."""
+    files = set(cache.files)
+    if "scored_from" in files and "scored_sha256" in files:
+        source = _cache_text(cache, "scored_from")
+        digest = _cache_text(cache, "scored_sha256")
+        if source not in {"pt", "onnx"}:
+            raise SystemExit(f"Cache scored_from must be pt or onnx, got {source!r}.")
+        expected = FROZEN_PT_SHA256 if source == "pt" else SPACE_ONNX_SHA256
+        if digest != expected:
+            raise SystemExit(
+                f"Cache scored_sha256 {digest} does not match the frozen {source} hash {expected}."
+            )
+        return source, digest
+    # Older caches omitted provenance. score_cache.py uses the hashed .pt whenever it is present.
+    if locate_pt(None) is not None:
+        raise SystemExit(
+            "Cache is missing scored_from/scored_sha256, and the hashed .pt is present. "
+            "Rebuild with score_cache.py so fairness provenance is recorded."
+        )
+    return "onnx", SPACE_ONNX_SHA256
+
+
 def mean_luminance_array(arr: np.ndarray) -> float:
     rgb = arr.astype(np.float32) / 255.0
     return float(0.299 * rgb[..., 0].mean() + 0.587 * rgb[..., 1].mean() + 0.114 * rgb[..., 2].mean())
@@ -192,8 +222,7 @@ def main() -> int:
         cached_ids = [str(x) for x in cache["test_ids"]]
         if cached_ids != image_ids:
             raise SystemExit("Cached test ids do not match the current test loader order.")
-        source = "cache"
-        source_hash = SPACE_ONNX_SHA256
+        source, source_hash = provenance_from_cache(cache)
     else:
         pt_path = locate_pt(None)
         if pt_path is not None:

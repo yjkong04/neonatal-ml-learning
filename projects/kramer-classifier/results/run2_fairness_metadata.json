@@ -1,7 +1,7 @@
 {
   "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
   "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
-  "scored_from": "cache",
+  "scored_from": "onnx",
   "scored_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
   "n_test": 1121,
   "caveat": "Not a Fitzpatrick audit and not a neonatal audit. HAM10000 is adult dermoscopy. Age, sex, and localization are the covariates the dataset ships. Full-frame brightness mostly tracks lesion color. The skin-ring measurement is still a proxy: dermoscopy crops can exclude most surrounding skin.",

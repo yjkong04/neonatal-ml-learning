@@ -29,6 +29,7 @@
   let showRaw = false;
   let pendingImage = null; // image waiting for the model to finish loading
   let expectedClass = null; // HAM10000 code when an example with a known label is scored
+  let classifySeq = 0; // ignore completions from an older overlapping run
 
   // Exposed for debugging / automated checks.
   window.jaundiceDemo = { ready: false, lastLogits: null, temperature: TEMPERATURE, classes: CLASSES.map(c => c[0]) };
@@ -85,7 +86,7 @@
       session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
       setStatus('ready', 'Model ready. Click an example or upload an image.');
       window.jaundiceDemo.ready = true;
-      if (pendingImage) { const img = pendingImage; pendingImage = null; classifyImage(img.img, img.label); }
+      if (pendingImage) { const img = pendingImage; pendingImage = null; classifyImage(img.img, img.label, img.seq); }
     } catch (err) {
       console.error(err);
       setStatus('error', 'Model failed to load: ' + err.message);
@@ -125,22 +126,41 @@
     return e.map((v) => v / s);
   }
 
-  async function classifyImage(img, previewSrc) {
-    if (!session) { pendingImage = { img, label: previewSrc }; setStatus('loading', 'Model still loading… your image will be classified when it is ready.'); return; }
+  function clearResult() {
+    lastResult = null;
+    window.jaundiceDemo.lastLogits = null;
+    $('result').hidden = true;
+    $('result-empty').hidden = false;
+    $('expected-row').hidden = true;
+    $('bars').innerHTML = '';
+  }
+
+  function showClassifyError(message) {
+    clearResult();
+    $('result-error').hidden = false;
+    $('result-error').textContent = message;
+  }
+
+  async function classifyImage(img, previewSrc, seq) {
+    if (seq == null) seq = ++classifySeq;
+    if (seq !== classifySeq) return;
+    if (!session) { pendingImage = { img, label: previewSrc, seq }; setStatus('loading', 'Model still loading… your image will be classified when it is ready.'); return; }
     $('result-error').hidden = true;
+    clearResult();
     try {
       const { rgb, w, h } = imageToRgb(img);
       const { tensor } = window.JaundicePreprocess.preprocess(rgb, w, h);
       const input = new ort.Tensor('float32', tensor, [1, 3, 224, 224]);
       const out = await session.run({ [session.inputNames[0]]: input });
+      if (seq !== classifySeq) return;
       const logits = out[session.outputNames[0]].data;
       lastResult = { logits: Float32Array.from(logits) };
       window.jaundiceDemo.lastLogits = Array.from(logits);
       renderResult();
     } catch (err) {
+      if (seq !== classifySeq) return;
       console.error(err);
-      $('result-error').hidden = false;
-      $('result-error').textContent = 'Inference failed: ' + err.message;
+      showClassifyError('Inference failed: ' + err.message);
     }
   }
 
@@ -205,17 +225,20 @@
     btn.innerHTML = '<img alt="HAM10000 example: ' + pretty + '" loading="lazy"><span>' + pretty + '</span>';
     btn.querySelector('img').src = 'examples/' + name;
     btn.addEventListener('click', async () => {
+      const seq = ++classifySeq;
       document.querySelectorAll('.example').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
       expectedClass = label;
       const url = 'examples/' + name;
       showPreview(url);
+      clearResult();
       try {
         const img = await loadImageFromUrl(url);
-        await classifyImage(img);
+        if (seq !== classifySeq) return;
+        await classifyImage(img, null, seq);
       } catch (err) {
-        $('result-error').hidden = false;
-        $('result-error').textContent = err.message;
+        if (seq !== classifySeq) return;
+        showClassifyError(err.message);
       }
     });
     exWrap.appendChild(btn);
@@ -234,16 +257,19 @@
       $('result-error').textContent = 'Please choose an image file.';
       return;
     }
+    const seq = ++classifySeq;
     document.querySelectorAll('.example').forEach((b) => b.classList.remove('selected'));
     expectedClass = null;
     const url = URL.createObjectURL(file);
     showPreview(url);
+    clearResult();
     try {
       const img = await loadImageFromUrl(url);
-      await classifyImage(img);
+      if (seq !== classifySeq) return;
+      await classifyImage(img, null, seq);
     } catch (err) {
-      $('result-error').hidden = false;
-      $('result-error').textContent = err.message;
+      if (seq !== classifySeq) return;
+      showClassifyError(err.message);
     }
   }
   dz.addEventListener('drop', (e) => handleFile(e.dataTransfer.files[0]));

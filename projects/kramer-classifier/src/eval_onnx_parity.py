@@ -34,6 +34,30 @@ from eval_run2 import (  # noqa: E402
 TIE_ATOL = 1e-4
 
 
+def top_two(row: np.ndarray) -> tuple[int, int, float]:
+    order = np.argsort(row)
+    first = int(order[-1])
+    second = int(order[-2])
+    gap = float(row[first] - row[second])
+    return first, second, gap
+
+
+def disagreement_is_tie(
+    pt_row: np.ndarray,
+    onnx_row: np.ndarray,
+    pt_cls: int,
+    onnx_cls: int,
+    atol: float = TIE_ATOL,
+) -> bool:
+    """A disagreement is a tie only when both models split the same top-two pair."""
+    pt_top, pt_second, pt_gap = top_two(pt_row)
+    onnx_top, onnx_second, onnx_gap = top_two(onnx_row)
+    if pt_gap > atol or onnx_gap > atol:
+        return False
+    disagreed = {int(pt_cls), int(onnx_cls)}
+    return disagreed == {pt_top, pt_second} == {onnx_top, onnx_second}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
@@ -73,9 +97,12 @@ def main() -> int:
     tie_explained = []
     unexplained = []
     for idx in disagree.tolist():
-        row = onnx_logits[idx]
-        top2 = np.partition(row, -2)[-2:]
-        if abs(float(top2[1] - top2[0])) <= TIE_ATOL:
+        if disagreement_is_tie(
+            pt_logits[idx],
+            onnx_logits[idx],
+            int(pt_pred[idx]),
+            int(onnx_pred[idx]),
+        ):
             tie_explained.append(int(idx))
         else:
             unexplained.append(int(idx))

@@ -17,7 +17,14 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from data import get_dataloaders  # noqa: E402
-from eval_run2 import locate_onnx, locate_pt, score_onnx, score_pytorch  # noqa: E402
+from eval_run2 import (  # noqa: E402
+    FROZEN_PT_SHA256,
+    SPACE_ONNX_SHA256,
+    locate_onnx,
+    locate_pt,
+    score_onnx,
+    score_pytorch,
+)
 
 
 def score_split(loader, pt_path, onnx_path):
@@ -39,6 +46,12 @@ def main() -> int:
     del train_loader
     pt_path = locate_pt(None)
     onnx_path = None if pt_path is not None else locate_onnx(None)
+    if pt_path is not None:
+        scored_from, scored_sha256 = "pt", FROZEN_PT_SHA256
+        print(f"Scoring hashed checkpoint {pt_path}", flush=True)
+    else:
+        scored_from, scored_sha256 = "onnx", SPACE_ONNX_SHA256
+        print(f"Scoring Space ONNX {onnx_path}", flush=True)
     print("Scoring val", flush=True)
     val_logits, val_probs, val_labels, val_ids = score_split(val_loader, pt_path, onnx_path)
     print("Scoring test", flush=True)
@@ -53,6 +66,8 @@ def main() -> int:
         test_probs=test_probs,
         test_labels=test_labels,
         test_ids=test_ids,
+        scored_from=np.asarray(scored_from),
+        scored_sha256=np.asarray(scored_sha256),
     )
     print(f"Wrote {args.out}", flush=True)
     return 0
