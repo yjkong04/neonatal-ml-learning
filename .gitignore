@@ -41,6 +41,7 @@ env/
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 *.html
+!projects/kramer-classifier/space/index.html
 
 # Editor / OS
 .DS_Store

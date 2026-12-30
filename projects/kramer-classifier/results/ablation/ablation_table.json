@@ -1,0 +1,546 @@
+{
+  "baseline_checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "baseline_test_accuracy": 0.7029438001784122,
+  "epochs": 1,
+  "lr": 0.001,
+  "batch_size": 32,
+  "seed": 42,
+  "epoch_budget_note": "CPU batch time is about 30-40 seconds, so a 5-epoch last-block or EfficientNet run could not finish. The three comparable rows use 1 epoch. The earlier frozen ResNet50 retrain kept the 5-epoch notebook 02 budget.",
+  "rows": [
+    {
+      "id": "frozen_run2_baseline",
+      "label": "frozen Run 2 snapshot, class-weighted, selected by val accuracy",
+      "selection_metric": "val_accuracy",
+      "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+      "test_accuracy": 0.7029438001784122,
+      "macro_f1": 0.47321803232538173,
+      "df_recall": 0.45454545454545453,
+      "df_support": 11,
+      "vasc_recall": 0.7857142857142857,
+      "vasc_support": 14,
+      "n_test": 1121,
+      "n_test_correct": 788,
+      "note": "Published baseline. Not replaced by the ablation runs.",
+      "accuracy_ci95": [
+        0.6770740410347904,
+        0.7288135593220338
+      ],
+      "macro_f1_ci95": [
+        0.42801755074822506,
+        0.5136565023668956
+      ],
+      "df_recall_ci95": [
+        0.125,
+        0.7694444444444433
+      ],
+      "vasc_recall_ci95": [
+        0.5384615384615384,
+        1.0
+      ]
+    },
+    {
+      "id": "frozen_resnet50_macro_f1",
+      "label": "frozen ResNet50, class-weighted, select by val macro-F1",
+      "epochs": 5,
+      "backbone": "resnet50",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 3,
+      "best_epoch_by_val_acc": 3,
+      "best_val_macro_f1": 0.4337893170495214,
+      "best_val_acc_during_run": 0.6678571428571428,
+      "val_acc_history": [
+        0.6410714285714286,
+        0.6598214285714286,
+        0.6678571428571428,
+        0.6330357142857143,
+        0.6428571428571429
+      ],
+      "val_macro_f1_history": [
+        0.36717631721212696,
+        0.4125041989265723,
+        0.4337893170495214,
+        0.4143804618531822,
+        0.414007772415323
+      ],
+      "checkpoint_sha256": "37569ac92fd42e2a7bd9e580b3f1fe27da5cca90c43a94a782fa961329335ec5",
+      "n_test": 1121,
+      "n_test_correct": 770,
+      "test_accuracy": 0.6868867082961642,
+      "macro_f1": 0.44319791810945713,
+      "accuracy_ci95": [
+        0.6610169491525424,
+        0.7127787689562889
+      ],
+      "macro_f1_ci95": [
+        0.39874097910164297,
+        0.4838308384327927
+      ],
+      "df_recall": 0.18181818181818182,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.4444444444444444
+      ],
+      "vasc_recall": 0.9285714285714286,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.7692307692307693,
+        1.0
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.8,
+          "support": 35,
+          "ci95": [
+            0.6666666666666666,
+            0.9210526315789473
+          ]
+        },
+        "bcc": {
+          "recall": 0.6122448979591837,
+          "support": 49,
+          "ci95": [
+            0.477245670995671,
+            0.75
+          ]
+        },
+        "bkl": {
+          "recall": 0.47706422018348627,
+          "support": 109,
+          "ci95": [
+            0.3839263167388168,
+            0.5681929590017826
+          ]
+        },
+        "df": {
+          "recall": 0.18181818181818182,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.4444444444444444
+          ]
+        },
+        "mel": {
+          "recall": 0.43478260869565216,
+          "support": 92,
+          "ci95": [
+            0.3368421052631579,
+            0.5375240384615383
+          ]
+        },
+        "nv": {
+          "recall": 0.7459926017262639,
+          "support": 811,
+          "ci95": [
+            0.7156488872430693,
+            0.777379738267148
+          ]
+        },
+        "vasc": {
+          "recall": 0.9285714285714286,
+          "support": 14,
+          "ci95": [
+            0.7692307692307693,
+            1.0
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.6278934402436744,
+          1.3446683011403897,
+          1.2399738689021367,
+          1.1796514453684412,
+          1.1214686197842039
+        ],
+        "val_loss": [
+          1.1615751896585738,
+          1.0524632726396834,
+          0.9772158656801496,
+          1.090862170287541,
+          1.0335030811173576
+        ],
+        "val_acc": [
+          0.6410714285714286,
+          0.6598214285714286,
+          0.6678571428571428,
+          0.6330357142857143,
+          0.6428571428571429
+        ],
+        "val_macro_f1": [
+          0.36717631721212696,
+          0.4125041989265723,
+          0.4337893170495214,
+          0.4143804618531822,
+          0.414007772415323
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 3,
+        "best_epoch_by_val_acc": 3,
+        "best_val_macro_f1": 0.4337893170495214,
+        "best_val_acc": 0.6678571428571428,
+        "checkpoint": "results/ablation/frozen_resnet50_macro_f1.pt"
+      }
+    },
+    {
+      "id": "frozen_efficientnet_b0_macro_f1_e1",
+      "label": "frozen EfficientNet-B0, class-weighted, select by val macro-F1 (1 epoch)",
+      "epochs": 1,
+      "backbone": "efficientnet_b0",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 1,
+      "best_epoch_by_val_acc": 1,
+      "best_val_macro_f1": 0.4153130940202966,
+      "best_val_acc_during_run": 0.6571428571428571,
+      "val_acc_history": [
+        0.6571428571428571
+      ],
+      "val_macro_f1_history": [
+        0.4153130940202966
+      ],
+      "checkpoint_sha256": "aa0686b09512636b4c7b1aca9bee9c46b3715f97e178a1d09832c9011751928c",
+      "n_test": 1121,
+      "n_test_correct": 740,
+      "test_accuracy": 0.6601248884924175,
+      "macro_f1": 0.4247426529150459,
+      "accuracy_ci95": [
+        0.632471008028546,
+        0.6868867082961642
+      ],
+      "macro_f1_ci95": [
+        0.37894156852711297,
+        0.4681291057987422
+      ],
+      "df_recall": 0.09090909090909091,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.3
+      ],
+      "vasc_recall": 0.7857142857142857,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.5384615384615384,
+        1.0
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.5428571428571428,
+          "support": 35,
+          "ci95": [
+            0.37491071428571426,
+            0.7096774193548387
+          ]
+        },
+        "bcc": {
+          "recall": 0.6122448979591837,
+          "support": 49,
+          "ci95": [
+            0.47616071428571427,
+            0.7452205882352935
+          ]
+        },
+        "bkl": {
+          "recall": 0.44954128440366975,
+          "support": 109,
+          "ci95": [
+            0.35575350467289724,
+            0.5436935786067109
+          ]
+        },
+        "df": {
+          "recall": 0.09090909090909091,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.3
+          ]
+        },
+        "mel": {
+          "recall": 0.5543478260869565,
+          "support": 92,
+          "ci95": [
+            0.45712732919254656,
+            0.659610530111792
+          ]
+        },
+        "nv": {
+          "recall": 0.7139334155363748,
+          "support": 811,
+          "ci95": [
+            0.6823224104440805,
+            0.744160260661714
+          ]
+        },
+        "vasc": {
+          "recall": 0.7857142857142857,
+          "support": 14,
+          "ci95": [
+            0.5384615384615384,
+            1.0
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.558674644406249
+        ],
+        "val_loss": [
+          1.0966874957084656
+        ],
+        "val_acc": [
+          0.6571428571428571
+        ],
+        "val_macro_f1": [
+          0.4153130940202966
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 1,
+        "best_epoch_by_val_acc": 1,
+        "best_val_macro_f1": 0.4153130940202966,
+        "best_val_acc": 0.6571428571428571,
+        "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/frozen_efficientnet_b0_macro_f1_e1.pt"
+      }
+    },
+    {
+      "id": "last_block_resnet50_macro_f1_e1",
+      "label": "ResNet50 last-block unfreeze, class-weighted, select by val macro-F1 (1 epoch)",
+      "epochs": 1,
+      "backbone": "resnet50",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 1,
+      "best_epoch_by_val_acc": 1,
+      "best_val_macro_f1": 0.4309554690436747,
+      "best_val_acc_during_run": 0.5883928571428572,
+      "val_acc_history": [
+        0.5883928571428572
+      ],
+      "val_macro_f1_history": [
+        0.4309554690436747
+      ],
+      "checkpoint_sha256": "4bd7fed77eb78820f157f9feb24d6c5e7e2a3abc2194b5be4040132d297e94b5",
+      "n_test": 1121,
+      "n_test_correct": 664,
+      "test_accuracy": 0.592328278322926,
+      "macro_f1": 0.43346477615749673,
+      "accuracy_ci95": [
+        0.5646743978590544,
+        0.6199821587867975
+      ],
+      "macro_f1_ci95": [
+        0.38840923289983376,
+        0.47099538097554455
+      ],
+      "df_recall": 0.18181818181818182,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.4444444444444444
+      ],
+      "vasc_recall": 0.6428571428571429,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.36363636363636365,
+        0.8948684210526309
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.5142857142857142,
+          "support": 35,
+          "ci95": [
+            0.34285714285714286,
+            0.6857142857142857
+          ]
+        },
+        "bcc": {
+          "recall": 0.8163265306122449,
+          "support": 49,
+          "ci95": [
+            0.7037037037037037,
+            0.9216063348416287
+          ]
+        },
+        "bkl": {
+          "recall": 0.5137614678899083,
+          "support": 109,
+          "ci95": [
+            0.4190415140415141,
+            0.6019417475728155
+          ]
+        },
+        "df": {
+          "recall": 0.18181818181818182,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.4444444444444444
+          ]
+        },
+        "mel": {
+          "recall": 0.44565217391304346,
+          "support": 92,
+          "ci95": [
+            0.35226872599231757,
+            0.5494642857142857
+          ]
+        },
+        "nv": {
+          "recall": 0.6140567200986436,
+          "support": 811,
+          "ci95": [
+            0.5813953488372093,
+            0.6461731493099122
+          ]
+        },
+        "vasc": {
+          "recall": 0.6428571428571429,
+          "support": 14,
+          "ci95": [
+            0.36363636363636365,
+            0.8948684210526309
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.4262035823449857
+        ],
+        "val_loss": [
+          1.3317947830472674
+        ],
+        "val_acc": [
+          0.5883928571428572
+        ],
+        "val_macro_f1": [
+          0.4309554690436747
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 1,
+        "best_epoch_by_val_acc": 1,
+        "best_val_macro_f1": 0.4309554690436747,
+        "best_val_acc": 0.5883928571428572,
+        "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/last_block_resnet50_macro_f1_e1.pt"
+      }
+    },
+    {
+      "id": "frozen_resnet50_macro_f1_e1",
+      "label": "frozen ResNet50, class-weighted, select by val macro-F1 (1 epoch)",
+      "epochs": 1,
+      "backbone": "resnet50",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 1,
+      "best_epoch_by_val_acc": 1,
+      "best_val_macro_f1": 0.36717631721212696,
+      "best_val_acc_during_run": 0.6410714285714286,
+      "val_acc_history": [
+        0.6410714285714286
+      ],
+      "val_macro_f1_history": [
+        0.36717631721212696
+      ],
+      "checkpoint_sha256": "faf7aac9f57629d234edb866d75eb6d75fabe4d68e1eeaf8f487e19c3e5387e6",
+      "n_test": 1121,
+      "n_test_correct": 722,
+      "test_accuracy": 0.6440677966101694,
+      "macro_f1": 0.3758013271155277,
+      "accuracy_ci95": [
+        0.6164139161462979,
+        0.6726137377341659
+      ],
+      "macro_f1_ci95": [
+        0.33435637390203415,
+        0.41514191843954135
+      ],
+      "df_recall": 0.0,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "vasc_recall": 0.5714285714285714,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.3,
+        0.8333333333333334
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.4857142857142857,
+          "support": 35,
+          "ci95": [
+            0.32558139534883723,
+            0.6551724137931034
+          ]
+        },
+        "bcc": {
+          "recall": 0.6122448979591837,
+          "support": 49,
+          "ci95": [
+            0.47267379679144383,
+            0.75
+          ]
+        },
+        "bkl": {
+          "recall": 0.43119266055045874,
+          "support": 109,
+          "ci95": [
+            0.3333333333333333,
+            0.5272727272727272
+          ]
+        },
+        "df": {
+          "recall": 0.0,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mel": {
+          "recall": 0.5,
+          "support": 92,
+          "ci95": [
+            0.4,
+            0.6027811229866021
+          ]
+        },
+        "nv": {
+          "recall": 0.7077681874229347,
+          "support": 811,
+          "ci95": [
+            0.675776397515528,
+            0.7393422655298416
+          ]
+        },
+        "vasc": {
+          "recall": 0.5714285714285714,
+          "support": 14,
+          "ci95": [
+            0.3,
+            0.8333333333333334
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.6278934402436744
+        ],
+        "val_loss": [
+          1.1615751896585738
+        ],
+        "val_acc": [
+          0.6410714285714286
+        ],
+        "val_macro_f1": [
+          0.36717631721212696
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 1,
+        "best_epoch_by_val_acc": 1,
+        "best_val_macro_f1": 0.36717631721212696,
+        "best_val_acc": 0.6410714285714286,
+        "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/frozen_resnet50_macro_f1_e1.pt"
+      }
+    }
+  ]
+}

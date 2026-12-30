@@ -1,0 +1,299 @@
+{
+  "checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
+  "onnx_sha256": "73a742d9661492730211a131436c00165256ebf277e4136a00df7326dce53feb",
+  "n_test": 1121,
+  "clean_accuracy": 0.7029438001784122,
+  "clean_ece": 0.08829169279756979,
+  "perturbations": [
+    {
+      "name": "clean",
+      "kind": "identity"
+    },
+    {
+      "name": "brightness_0.7",
+      "kind": "brightness",
+      "factor": 0.7
+    },
+    {
+      "name": "brightness_1.3",
+      "kind": "brightness",
+      "factor": 1.3
+    },
+    {
+      "name": "gamma_0.7",
+      "kind": "gamma",
+      "gamma": 0.7
+    },
+    {
+      "name": "gamma_1.4",
+      "kind": "gamma",
+      "gamma": 1.4
+    },
+    {
+      "name": "warm",
+      "kind": "color",
+      "rgb": [
+        1.12,
+        1.0,
+        0.88
+      ]
+    },
+    {
+      "name": "cool",
+      "kind": "color",
+      "rgb": [
+        0.88,
+        1.0,
+        1.12
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "clean",
+      "params": {
+        "kind": "identity"
+      },
+      "accuracy": 0.7029438001784122,
+      "ece": 0.08829169279756979,
+      "paired_accuracy_drop": 0.0,
+      "paired_drop_ci95": [
+        0.0,
+        0.0
+      ],
+      "clahe": false
+    },
+    {
+      "name": "brightness_0.7",
+      "params": {
+        "kind": "brightness",
+        "factor": 0.7
+      },
+      "accuracy": 0.6949152542372882,
+      "ece": 0.09946547359573749,
+      "paired_accuracy_drop": -0.008028545941123996,
+      "paired_drop_ci95": [
+        -0.031222123104371096,
+        0.016057091882247992
+      ],
+      "clahe": false
+    },
+    {
+      "name": "brightness_1.3",
+      "params": {
+        "kind": "brightness",
+        "factor": 1.3
+      },
+      "accuracy": 0.5798394290811775,
+      "ece": 0.05389217555150722,
+      "paired_accuracy_drop": -0.12310437109723461,
+      "paired_drop_ci95": [
+        -0.1480820695807315,
+        -0.09723461195361284
+      ],
+      "clahe": false
+    },
+    {
+      "name": "gamma_0.7",
+      "params": {
+        "kind": "gamma",
+        "gamma": 0.7
+      },
+      "accuracy": 0.6851025869759143,
+      "ece": 0.08525543409357318,
+      "paired_accuracy_drop": -0.01784121320249777,
+      "paired_drop_ci95": [
+        -0.0383586083853702,
+        0.003568242640499554
+      ],
+      "clahe": false
+    },
+    {
+      "name": "gamma_1.4",
+      "params": {
+        "kind": "gamma",
+        "gamma": 1.4
+      },
+      "accuracy": 0.7011596788581623,
+      "ece": 0.0833406280609883,
+      "paired_accuracy_drop": -0.001784121320249777,
+      "paired_drop_ci95": [
+        -0.020517395182872437,
+        0.01784121320249777
+      ],
+      "clahe": false
+    },
+    {
+      "name": "warm",
+      "params": {
+        "kind": "color",
+        "rgb": [
+          1.12,
+          1.0,
+          0.88
+        ]
+      },
+      "accuracy": 0.7618198037466548,
+      "ece": 0.10390042598017829,
+      "paired_accuracy_drop": 0.058876003568242644,
+      "paired_drop_ci95": [
+        0.036574487065120426,
+        0.08117752007136485
+      ],
+      "clahe": false
+    },
+    {
+      "name": "cool",
+      "params": {
+        "kind": "color",
+        "rgb": [
+          0.88,
+          1.0,
+          1.12
+        ]
+      },
+      "accuracy": 0.6360392506690455,
+      "ece": 0.07169734301788269,
+      "paired_accuracy_drop": -0.06690454950936664,
+      "paired_drop_ci95": [
+        -0.08920606601248884,
+        -0.04460303300624442
+      ],
+      "clahe": false
+    },
+    {
+      "name": "clahe_clean",
+      "params": {
+        "kind": "identity"
+      },
+      "accuracy": 0.5789473684210527,
+      "ece": 0.11623651900533903,
+      "paired_accuracy_drop": -0.1239964317573595,
+      "paired_drop_ci95": [
+        -0.1498884924174844,
+        -0.09812667261373774
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_brightness_0.7",
+      "params": {
+        "kind": "brightness",
+        "factor": 0.7
+      },
+      "accuracy": 0.5022301516503123,
+      "ece": 0.06006380490274114,
+      "paired_accuracy_drop": -0.20071364852809992,
+      "paired_drop_ci95": [
+        -0.23015165031222123,
+        -0.1703612845673506
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_brightness_1.3",
+      "params": {
+        "kind": "brightness",
+        "factor": 1.3
+      },
+      "accuracy": 0.568242640499554,
+      "ece": 0.13656704868194144,
+      "paired_accuracy_drop": -0.13470115967885815,
+      "paired_drop_ci95": [
+        -0.1632471008028546,
+        -0.10880909901873329
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_gamma_0.7",
+      "params": {
+        "kind": "gamma",
+        "gamma": 0.7
+      },
+      "accuracy": 0.5753791257805531,
+      "ece": 0.0963109684352041,
+      "paired_accuracy_drop": -0.12756467439785907,
+      "paired_drop_ci95": [
+        -0.1534344335414808,
+        -0.10258697591436218
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_gamma_1.4",
+      "params": {
+        "kind": "gamma",
+        "gamma": 1.4
+      },
+      "accuracy": 0.5655664585191793,
+      "ece": 0.12387244423301383,
+      "paired_accuracy_drop": -0.13737734165923282,
+      "paired_drop_ci95": [
+        -0.1641391614629795,
+        -0.10880909901873329
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_warm",
+      "params": {
+        "kind": "color",
+        "rgb": [
+          1.12,
+          1.0,
+          0.88
+        ]
+      },
+      "accuracy": 0.648528099910794,
+      "ece": 0.15868382853764065,
+      "paired_accuracy_drop": -0.054415700267618196,
+      "paired_drop_ci95": [
+        -0.07852363960749331,
+        -0.02852363960749333
+      ],
+      "clahe": true
+    },
+    {
+      "name": "clahe_cool",
+      "params": {
+        "kind": "color",
+        "rgb": [
+          0.88,
+          1.0,
+          1.12
+        ]
+      },
+      "accuracy": 0.4112399643175736,
+      "ece": 0.03611741325984991,
+      "paired_accuracy_drop": -0.29170383586083853,
+      "paired_drop_ci95": [
+        -0.3238180196253345,
+        -0.25958965209634255
+      ],
+      "clahe": true
+    }
+  ],
+  "tta": {
+    "name": "tta_brightness",
+    "accuracy": 0.7181088314005353,
+    "ece": 0.16544806566438328,
+    "paired_accuracy_drop": 0.015165031222123104,
+    "paired_drop_ci95": [
+      0.0008920606601248885,
+      0.031222123104371096
+    ],
+    "variants": [
+      "brightness_0.7",
+      "clean",
+      "brightness_1.3"
+    ],
+    "relative_cost": 3
+  },
+  "run3_saved": {
+    "test_accuracy": 0.6566,
+    "brightness_gap": 0.118,
+    "note": "saved notebook 04 result; results/v3/best_model.pt missing, not rescored"
+  },
+  "notes": "Paired drop is perturbed accuracy minus clean accuracy on the same test images. Run 3 remains the saved tertile negative result. CLAHE and TTA are inference measurements."
+}

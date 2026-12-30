@@ -37,3 +37,20 @@ def build_model(num_classes: int, backbone: str = 'resnet50', freeze_backbone: b
         raise ValueError(f"Unknown backbone: {backbone}. Choose resnet18, resnet50, or efficientnet_b0.")
 
     return model
+
+
+def unfreeze_last_block(model: nn.Module, backbone: str = 'resnet50') -> nn.Module:
+    """Keep the early backbone frozen and train the last residual / feature block plus the head."""
+    if backbone == 'resnet50' or backbone == 'resnet18':
+        for param in model.layer4.parameters():
+            param.requires_grad = True
+        for param in model.fc.parameters():
+            param.requires_grad = True
+    elif backbone == 'efficientnet_b0':
+        for param in model.features[-1].parameters():
+            param.requires_grad = True
+        for param in model.classifier.parameters():
+            param.requires_grad = True
+    else:
+        raise ValueError(f"Unknown backbone: {backbone}. Choose resnet18, resnet50, or efficientnet_b0.")
+    return model

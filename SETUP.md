@@ -13,7 +13,7 @@ On macOS without Homebrew, the system Python at `/usr/local/bin/python3` works f
 ## Clone and create a virtual environment
 
 ```bash
-git clone https://github.com/<your-handle>/neonatal-ml-learning.git
+git clone https://github.com/yjkong04/neonatal-ml-learning.git
 cd neonatal-ml-learning
 
 python3 -m venv .venv
@@ -36,6 +36,8 @@ Or install the full stack at once (downloads PyTorch — ~700 MB — which you d
 pip3 install -r requirements.txt
 ```
 
+The HAM10000 demo uses the pinned file in `projects/kramer-classifier/requirements.txt`.
+
 Phase-by-phase, you can install incrementally:
 
 | Phase | What to add |
@@ -45,6 +47,18 @@ Phase-by-phase, you can install incrementally:
 | 3 | `wfdb pyhrv wandb` |
 | 4 | `librosa soundfile` |
 | 5 | `shap captum fairlearn` |
+
+## HAM10000 demo data and frozen eval
+
+This is a 7-class HAM10000 dermoscopy learning demo. Download and split instructions are in [`projects/kramer-classifier/NOTES.md`](projects/kramer-classifier/NOTES.md). After the split exists:
+
+```bash
+cd projects/kramer-classifier
+pip install -r requirements.txt
+python3 src/eval_run2.py
+```
+
+`eval_run2.py` looks for the hashed Run 2 checkpoint, falls back to the public Space ONNX, scores the seed-42 test split, and checks `results/run2_metrics.json`. The `.pt` is gitignored. The ONNX download needs network access to Hugging Face.
 
 ## Running notebooks
 
@@ -56,7 +70,7 @@ Phase-by-phase, you can install incrementally:
 jupyter lab
 ```
 
-Notebooks live under [notebooks/](notebooks/), organized by phase.
+Notebooks live under [notebooks/](notebooks/), organized by phase. The HAM10000 walkthrough starts at [`projects/kramer-classifier/notebooks/00-demo.ipynb`](projects/kramer-classifier/notebooks/00-demo.ipynb).
 
 ## Hardware notes
 
