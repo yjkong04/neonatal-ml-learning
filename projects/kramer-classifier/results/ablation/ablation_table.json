@@ -1,15 +1,11 @@
 {
   "baseline_checkpoint_sha256": "c8995f7ac3884ccdfafc23a8e030546f2b368a3cf10004d5f802dc4193ab91f9",
   "baseline_test_accuracy": 0.7029438001784122,
-  "epochs": 5,
+  "epochs": 1,
   "lr": 0.001,
   "batch_size": 32,
   "seed": 42,
-  "epoch_budget_note": "Five epochs matches notebook 02. That budget may be short for last-block unfreeze; the budget was kept fixed rather than trained longer.",
-  "incomplete": {
-    "last_block_resnet50_macro_f1": "Started, then stopped before epoch 1 finished. CPU batch time rose from about 3.5s to tens of seconds, so the 5-epoch budget could not finish on this VM.",
-    "frozen_efficientnet_b0_macro_f1": "Not started. Same CPU budget constraint after the frozen ResNet50 retrain finished."
-  },
+  "epoch_budget_note": "CPU batch time is about 30-40 seconds, so a 5-epoch last-block or EfficientNet run could not finish. The three comparable rows use 1 epoch. The earlier frozen ResNet50 retrain kept the 5-epoch notebook 02 budget.",
   "rows": [
     {
       "id": "frozen_run2_baseline",
@@ -45,6 +41,7 @@
     {
       "id": "frozen_resnet50_macro_f1",
       "label": "frozen ResNet50, class-weighted, select by val macro-F1",
+      "epochs": 5,
       "backbone": "resnet50",
       "selection_metric": "val_macro_f1",
       "best_epoch_by_macro_f1": 3,
@@ -184,6 +181,131 @@
         "best_val_acc": 0.6678571428571428,
         "checkpoint": "results/ablation/frozen_resnet50_macro_f1.pt"
       }
+    },
+    {
+      "id": "frozen_efficientnet_b0_macro_f1_e1",
+      "label": "frozen EfficientNet-B0, class-weighted, select by val macro-F1 (1 epoch)",
+      "epochs": 1,
+      "backbone": "efficientnet_b0",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 1,
+      "best_epoch_by_val_acc": 1,
+      "best_val_macro_f1": 0.4153130940202966,
+      "best_val_acc_during_run": 0.6571428571428571,
+      "val_acc_history": [
+        0.6571428571428571
+      ],
+      "val_macro_f1_history": [
+        0.4153130940202966
+      ],
+      "checkpoint_sha256": "aa0686b09512636b4c7b1aca9bee9c46b3715f97e178a1d09832c9011751928c",
+      "n_test": 1121,
+      "n_test_correct": 740,
+      "test_accuracy": 0.6601248884924175,
+      "macro_f1": 0.4247426529150459,
+      "accuracy_ci95": [
+        0.632471008028546,
+        0.6868867082961642
+      ],
+      "macro_f1_ci95": [
+        0.37894156852711297,
+        0.4681291057987422
+      ],
+      "df_recall": 0.09090909090909091,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.3
+      ],
+      "vasc_recall": 0.7857142857142857,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.5384615384615384,
+        1.0
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.5428571428571428,
+          "support": 35,
+          "ci95": [
+            0.37491071428571426,
+            0.7096774193548387
+          ]
+        },
+        "bcc": {
+          "recall": 0.6122448979591837,
+          "support": 49,
+          "ci95": [
+            0.47616071428571427,
+            0.7452205882352935
+          ]
+        },
+        "bkl": {
+          "recall": 0.44954128440366975,
+          "support": 109,
+          "ci95": [
+            0.35575350467289724,
+            0.5436935786067109
+          ]
+        },
+        "df": {
+          "recall": 0.09090909090909091,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.3
+          ]
+        },
+        "mel": {
+          "recall": 0.5543478260869565,
+          "support": 92,
+          "ci95": [
+            0.45712732919254656,
+            0.659610530111792
+          ]
+        },
+        "nv": {
+          "recall": 0.7139334155363748,
+          "support": 811,
+          "ci95": [
+            0.6823224104440805,
+            0.744160260661714
+          ]
+        },
+        "vasc": {
+          "recall": 0.7857142857142857,
+          "support": 14,
+          "ci95": [
+            0.5384615384615384,
+            1.0
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.558674644406249
+        ],
+        "val_loss": [
+          1.0966874957084656
+        ],
+        "val_acc": [
+          0.6571428571428571
+        ],
+        "val_macro_f1": [
+          0.4153130940202966
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 1,
+        "best_epoch_by_val_acc": 1,
+        "best_val_macro_f1": 0.4153130940202966,
+        "best_val_acc": 0.6571428571428571,
+        "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/frozen_efficientnet_b0_macro_f1_e1.pt"
+      }
     }
-  ]
+  ],
+  "incomplete": {
+    "last_block_resnet50_macro_f1_e1": "1-epoch last-block run is in progress. The 5-epoch budget could not finish on this CPU.",
+    "frozen_resnet50_macro_f1_e1": "Needed so the three 1-epoch rows share a budget. The finished frozen ResNet50 row used 5 epochs."
+  },
+  "previous_epoch_budget": 5
 }
