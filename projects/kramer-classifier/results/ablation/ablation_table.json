@@ -421,9 +421,126 @@
         "best_val_acc": 0.5883928571428572,
         "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/last_block_resnet50_macro_f1_e1.pt"
       }
+    },
+    {
+      "id": "frozen_resnet50_macro_f1_e1",
+      "label": "frozen ResNet50, class-weighted, select by val macro-F1 (1 epoch)",
+      "epochs": 1,
+      "backbone": "resnet50",
+      "selection_metric": "val_macro_f1",
+      "best_epoch_by_macro_f1": 1,
+      "best_epoch_by_val_acc": 1,
+      "best_val_macro_f1": 0.36717631721212696,
+      "best_val_acc_during_run": 0.6410714285714286,
+      "val_acc_history": [
+        0.6410714285714286
+      ],
+      "val_macro_f1_history": [
+        0.36717631721212696
+      ],
+      "checkpoint_sha256": "faf7aac9f57629d234edb866d75eb6d75fabe4d68e1eeaf8f487e19c3e5387e6",
+      "n_test": 1121,
+      "n_test_correct": 722,
+      "test_accuracy": 0.6440677966101694,
+      "macro_f1": 0.3758013271155277,
+      "accuracy_ci95": [
+        0.6164139161462979,
+        0.6726137377341659
+      ],
+      "macro_f1_ci95": [
+        0.33435637390203415,
+        0.41514191843954135
+      ],
+      "df_recall": 0.0,
+      "df_support": 11,
+      "df_recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "vasc_recall": 0.5714285714285714,
+      "vasc_support": 14,
+      "vasc_recall_ci95": [
+        0.3,
+        0.8333333333333334
+      ],
+      "per_class": {
+        "akiec": {
+          "recall": 0.4857142857142857,
+          "support": 35,
+          "ci95": [
+            0.32558139534883723,
+            0.6551724137931034
+          ]
+        },
+        "bcc": {
+          "recall": 0.6122448979591837,
+          "support": 49,
+          "ci95": [
+            0.47267379679144383,
+            0.75
+          ]
+        },
+        "bkl": {
+          "recall": 0.43119266055045874,
+          "support": 109,
+          "ci95": [
+            0.3333333333333333,
+            0.5272727272727272
+          ]
+        },
+        "df": {
+          "recall": 0.0,
+          "support": 11,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mel": {
+          "recall": 0.5,
+          "support": 92,
+          "ci95": [
+            0.4,
+            0.6027811229866021
+          ]
+        },
+        "nv": {
+          "recall": 0.7077681874229347,
+          "support": 811,
+          "ci95": [
+            0.675776397515528,
+            0.7393422655298416
+          ]
+        },
+        "vasc": {
+          "recall": 0.5714285714285714,
+          "support": 14,
+          "ci95": [
+            0.3,
+            0.8333333333333334
+          ]
+        }
+      },
+      "history": {
+        "train_loss": [
+          1.6278934402436744
+        ],
+        "val_loss": [
+          1.1615751896585738
+        ],
+        "val_acc": [
+          0.6410714285714286
+        ],
+        "val_macro_f1": [
+          0.36717631721212696
+        ],
+        "selection_metric": "val_macro_f1",
+        "best_epoch_by_macro_f1": 1,
+        "best_epoch_by_val_acc": 1,
+        "best_val_macro_f1": 0.36717631721212696,
+        "best_val_acc": 0.6410714285714286,
+        "checkpoint": "/agent/repos/neonatal-ml-learning/projects/kramer-classifier/results/ablation/frozen_resnet50_macro_f1_e1.pt"
+      }
     }
-  ],
-  "incomplete": {
-    "frozen_resnet50_macro_f1_e1": "Needed so the three 1-epoch rows share a budget. The finished frozen ResNet50 row used 5 epochs."
-  }
+  ]
 }

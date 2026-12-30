@@ -2,7 +2,8 @@
 
 Selects each checkpoint by validation macro-F1, then scores the held-out test
 set once. The frozen Run 2 snapshot (test accuracy 0.7029) stays the baseline
-row and is not overwritten.
+row and is not overwritten. Use --epochs and --id-suffix when a shorter shared
+budget is the honest comparison.
 """
 
 from __future__ import annotations
